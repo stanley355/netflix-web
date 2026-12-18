@@ -10,14 +10,12 @@ async function MovieDetailPage({ params }: { params: Promise<{ movieId: string }
   const { movieId } = await params;
   if (!movieId) notFound();
 
-  return <main>
-    <MoviePlayer movieId={movieId} />
-  </main>;
+  return <MoviePlayer movieId={movieId} />
 }
 
 export default function Page({ params }: PageProps) {
   return (
-    <Suspense fallback={<main >Loading movie...</main>}>
+    <Suspense fallback={<></>}>
       <MovieDetailPage params={params} />
     </Suspense>
   );

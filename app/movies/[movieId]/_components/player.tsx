@@ -33,7 +33,7 @@ const MoviePreview = ({
 }) => {
   return (
     <div
-      className="h-[60vh] border border-red-500"
+      className="h-[60vh]"
       style={{
         backgroundImage: `url(${env.NEXT_PUBLIC_TMDB_IMAGE_URL}/original/${movie.backdrop_path})`,
         backgroundSize: "cover",
@@ -85,13 +85,12 @@ export const MoviePlayer = ({ movieId }: { movieId: string }) => {
   if (!data) {
     return <></>;
   }
+
+  if (showPlayer) {
+   return  <MovieIframe movieId={movieId} />
+  }
+
   return (
-    <section>
-      {showPlayer ? (
-        <MovieIframe movieId={movieId} />
-      ) : (
         <MoviePreview movie={data} onWatchClick={() => setShowPlayer(true)} />
-      )}
-    </section>
   );
 };
