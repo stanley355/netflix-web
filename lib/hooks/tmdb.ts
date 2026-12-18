@@ -38,3 +38,22 @@ export const movieDetailOptions = (
     queryFn: async () => await tmdbApi.findMovieDetail(id),
   });
 };
+
+type MovieCreditsData= Awaited<
+  ReturnType<typeof tmdbApi.findMovieCredits>
+>;
+export const movieCreditsOptions = (
+  movieId: string,
+  options?: Omit<
+    Parameters<
+      typeof queryOptions<MovieCreditsData, Error, MovieCreditsData>
+    >[0],
+    "queryKey" | "queryFn"
+  >,
+) => {
+  return queryOptions({
+    ...options,
+    queryKey: ["tmdb-movie-credits"],
+    queryFn: async () => await tmdbApi.findMovieCredits(movieId),
+  });
+};

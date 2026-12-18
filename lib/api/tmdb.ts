@@ -24,9 +24,21 @@ export const findPopularMovieList = async (params?: {
   }
 };
 
-export const findMovieDetail = async (id: string) => {
+export const findMovieDetail = async (id: string): Promise<tmdb.MovieDetail | undefined> => {
   try {
     const res = await fetch(API_URL + "/3/movie/" + id, {
+      headers: {
+        'Authorization': `Bearer ${API_KEY}`
+    }});
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+export const findMovieCredits = async (movieId: string): Promise<tmdb.MovieCastResponse | undefined> => {
+  try {
+    const res = await fetch(API_URL + "/3/movie/" + movieId + "/credits", {
       headers: {
         'Authorization': `Bearer ${API_KEY}`
     }});
