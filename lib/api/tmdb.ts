@@ -23,3 +23,15 @@ export const findPopularMovieList = async (params?: {
     console.error(err);
   }
 };
+
+export const findMovieDetail = async (id: string) => {
+  try {
+    const res = await fetch(API_URL + "/3/movie/" + id, {
+      headers: {
+        'Authorization': `Bearer ${API_KEY}`
+    }});
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+}

@@ -42,7 +42,7 @@ const MovieCarousel = ({results}: {results: tmdb.MovieResult[]}) => {
             <div className="px-4">
               <div
                 className="
-                  flex flex-col  p-4 rounded mt-44 mx-auto sm:mx-0 sm:max-w-96 sm:mt-60 xl:ml-20 2xl:ml-40
+                  flex flex-col  p-4 rounded mt-44 mx-auto sm:mx-0 sm:max-w-96 lg:max-w-[35%] sm:mt-60 xl:ml-20 2xl:ml-40
                   bg-primary/20 text-primary-foreground backdrop-blur backdrop-saturate-150
                 "
               >
@@ -50,14 +50,14 @@ const MovieCarousel = ({results}: {results: tmdb.MovieResult[]}) => {
                 <div className="flex items-center gap-2 text-xs my-1 xl:text-sm">
                   <TbStar className="text-yellow-500" />
                   <span>
-                    {movie.vote_average} / {movie.vote_count}
+                    {movie.vote_average} / {movie.vote_count} reviews
                   </span>
                 </div>
                 <p className="text-xs line-clamp-5 xl:text-sm">{movie.overview}</p>
 
                 <Link
-                  href="#"
-                  className={cn(buttonVariants({ size: "lg" }), "w-fit mt-4 capitalize")}
+                  href={`/movies/${movie.id}`}
+                  className={cn(buttonVariants({ size: "lg" }), "w-fit mt-4 ")}
                 >
                   Watch Now
                 </Link>
