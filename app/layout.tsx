@@ -3,6 +3,8 @@ import { Geist, Geist_Mono, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import TanstackProvider from "@/components/providers/tanstack-provider";
+import { Navbar } from "./_components/_layout/navbar";
+import { Footer } from "./_components/_layout/footer";
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -39,8 +41,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <TanstackProvider>
         <body className="min-h-full flex flex-col w-full">
-          <nav className="text-center p-2 bg-primary text-primary-foreground">Website ini dibuat tanpa bantuan AI</nav>
+          <Navbar />
           {children}
+          <Footer />
         </body>
       </TanstackProvider>
     </html>
