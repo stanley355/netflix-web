@@ -17,7 +17,7 @@ import type { Tmdb } from "@/lib/types";
 
 const Preview = ({ movie }: { movie: Tmdb.MovieResult }) => {
   return (
-    <div className="bg-primary/20 text-primary-foreground backdrop-blur p-4 mt-80">
+    <div className="bg-primary/20 backdrop-blur p-4 mt-80">
       <div className="lg:max-w-[50vw] mx-auto">
         <h3 className="font-bold line-clamp-1 text-lg lg:text-xl">{movie.title}</h3>
         <div className="flex items-center gap-2 text-xs my-1 lg:text-sm">
@@ -81,9 +81,5 @@ export const PopularMovies = () => {
     return <></>;
   }
 
-  return (
-    <section>
-      <MovieCarousel results={data?.results} />
-    </section>
-  );
+  return <MovieCarousel results={data?.results} />
 };

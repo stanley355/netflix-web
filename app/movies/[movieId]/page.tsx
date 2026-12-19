@@ -7,14 +7,20 @@ type PageProps = {
   params: Promise<{ movieId: string }>;
 };
 
-async function MovieDetailPage({ params }: { params: Promise<{ movieId: string }> }) {
+async function MovieDetailPage({
+  params,
+}: {
+  params: Promise<{ movieId: string }>;
+}) {
   const { movieId } = await params;
   if (!movieId) notFound();
 
-  return <div className="flex flex-col gap-4">
-  <Player movieId={movieId} />
-  <Credits movieId={movieId} />
-  </div>
+  return (
+    <div className="flex flex-col ">
+      <Player movieId={movieId} />
+      <Credits movieId={movieId} />
+    </div>
+  );
 }
 
 export default function Page({ params }: PageProps) {

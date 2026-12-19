@@ -38,9 +38,22 @@ export const findMovieDetail = async (id: string): Promise<Tmdb.MovieDetail | un
   }
 }
 
-export const findMovieCredits = async (movieId: string): Promise<Tmdb.MovieCastResponse | undefined> => {
+export const findMovieCredits = async (movieId: string): Promise<Tmdb.MovieCastResponse | undefined>=> {
   try {
     const res = await fetch(API_URL + "/3/movie/" + movieId + "/credits", {
+      headers: {
+        'Content-Type': "application/json",
+        'Authorization': `Bearer ${API_KEY}`
+    }});
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+export const findTrendingMovies = async (timeWindow: "day" | "week"): Promise<Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined>  => {
+  try {
+    const res = await fetch(API_URL + "/3/trending/movie/" + timeWindow , {
       headers: {
         'Content-Type': "application/json",
         'Authorization': `Bearer ${API_KEY}`

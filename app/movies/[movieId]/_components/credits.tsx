@@ -10,11 +10,7 @@ export const Credits = ({ movieId }: { movieId: string }) => {
   const { data, isLoading } = useQuery(tmdbHooks.movieCreditsOptions(movieId));
 
   if (isLoading) {
-    return (
-      <section className="flex flex-col gap-4">
-        <Skeleton className="w-full h-96 animate-pulse" />
-      </section>
-    );
+    return <Skeleton className="w-full h-96 animate-pulse" />
   }
 
   if (!data) {
@@ -22,7 +18,7 @@ export const Credits = ({ movieId }: { movieId: string }) => {
   }
 
   return (
-    <div className="flex flex-col gap-4 p-4">
+    <div className="flex flex-col gap-4 px-4 py-16">
       <div className="text-lg font-bold">Cast</div>
       <div className="flex flex-row gap-4 overflow-x-scroll">
         {data.cast.map((cast) => (

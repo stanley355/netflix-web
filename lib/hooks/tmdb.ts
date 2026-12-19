@@ -34,3 +34,14 @@ export const movieCreditsOptions = (
     queryFn: async () => await tmdbApi.findMovieCredits(movieId),
   });
 };
+
+export const trendingMovieOptions= (
+  timeWindow: Parameters<typeof tmdbApi.findTrendingMovies>[0],
+  options?: Hooks.ExtraQueryOptions<Hooks.ApiData<typeof tmdbApi.findTrendingMovies>>
+) => {
+  return queryOptions({
+    ...options,
+    queryKey: ["tmdb-trending-movies", timeWindow],
+    queryFn: async () => await tmdbApi.findTrendingMovies(timeWindow),
+  });
+};
