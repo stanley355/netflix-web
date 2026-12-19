@@ -53,7 +53,7 @@ export const TrendingMovies = () => {
   );
 
   return (
-    <section className="px-4 py-16 flex flex-col gap-8">
+    <section className="p-4 flex flex-col gap-8">
       <div className="flex items-center justify-between gap-4 ">
         <h3 className="text-xl">Trending Movies</h3>
         <NativeSelect

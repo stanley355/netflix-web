@@ -3,7 +3,7 @@ import { tmdbApi } from "../api";
 import type { Hooks } from "../types";
 
 export const popularMovieListOptions = (
-  params?: Parameters<typeof tmdbApi.findPopularMovieList>[0],
+  params: Parameters<typeof tmdbApi.findPopularMovieList>[0],
   options?: Hooks.ExtraQueryOptions<Hooks.ApiData<typeof tmdbApi.findPopularMovieList>>
 ) => {
   return queryOptions({
@@ -43,5 +43,27 @@ export const trendingMovieOptions= (
     ...options,
     queryKey: ["tmdb-trending-movies", timeWindow],
     queryFn: async () => await tmdbApi.findTrendingMovies(timeWindow),
+  });
+};
+
+export const discoverMoviesOptions= (
+  params: Parameters<typeof tmdbApi.discoverMovies>[0],
+  options?: Hooks.ExtraQueryOptions<Hooks.ApiData<typeof tmdbApi.discoverMovies>>
+) => {
+  return queryOptions({
+    ...options,
+    queryKey: ["tmdb-discover-movies", params],
+    queryFn: async () => await tmdbApi.discoverMovies(params),
+  });
+};
+
+export const topRatedMoviesOptions = (
+  params: Parameters<typeof tmdbApi.findTopRatedMovies>[0],
+  options?: Hooks.ExtraQueryOptions<Hooks.ApiData<typeof tmdbApi.findTopRatedMovies>>
+) => {
+  return queryOptions({
+    ...options,
+    queryKey: ["tmdb-top-rated-movies", params],
+    queryFn: async () => await tmdbApi.findTopRatedMovies(params),
   });
 };

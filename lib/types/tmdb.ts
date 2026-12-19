@@ -96,3 +96,20 @@ export type Crew = {
   department: string
   job: string
 }
+
+export enum DiscoverMovieSortBy {
+  OriginalTitleAsc = 'original_title.asc',
+  OriginalTitleDesc = 'original_title.desc',
+  PopularityAsc = 'popularity.asc',
+  PopularityDesc = 'popularity.desc',
+  RevenueAsc = 'revenue.asc',
+  RevenueDesc = 'revenue.desc',
+  PrimaryReleaseDateAsc = 'primary_release_date.asc',
+  PrimaryReleaseDateDesc = 'primary_release_date.desc',
+  TitleAsc = 'title.asc',
+  TitleDesc = 'title.desc',
+  VoteAverageAsc = 'vote_average.asc',
+  VoteAverageDesc = 'vote_average.desc',
+  VoteCountAsc = 'vote_count.asc',
+  VoteCountDesc = 'vote_count.desc',
+}

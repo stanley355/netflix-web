@@ -71,7 +71,7 @@ const MovieCarousel = ({ results }: { results: Tmdb.MovieResult[] }) => {
 };
 
 export const PopularMovies = () => {
-  const { data, isLoading } = useQuery(tmdbHooks.popularMovieListOptions());
+  const { data, isLoading } = useQuery(tmdbHooks.popularMovieListOptions({ page: 1}));
 
   if (isLoading) {
     return <Skeleton className="w-full h-80 animate-pulse" />;

@@ -15,7 +15,7 @@ export const MovieCard = ({
       <div
         className="rounded p-2"
         style={{
-          backgroundImage: `url(${env.NEXT_PUBLIC_TMDB_IMAGE_URL}/original/${movie.backdrop_path})`,
+          backgroundImage: `url(${env.NEXT_PUBLIC_TMDB_IMAGE_URL}/original/${movie.poster_path})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
@@ -36,7 +36,10 @@ export const MovieCard = ({
 
       <div className="text-sm line-clamp-1 lg:line-clamp-2">
         <span>{movie.title}</span>
-        <span>({movie.release_date.split("-")[0]})</span>
+
+        {movie.release_date.split("-").length > 0 && (
+          <span>({movie.release_date.split("-")[0]})</span>
+        )}
       </div>
     </Link>
   );

@@ -8,7 +8,7 @@ const API_URL = env.NEXT_PUBLIC_TMDB_API_URL;
 const API_KEY = env.TMDB_API_READ_ACCESS_TOKEN;
 
 export const findPopularMovieList = async (params?: {
-  page?: number;
+  page: number;
   language?: string;
   region?: string;
 }): Promise<Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined> => {
@@ -63,3 +63,42 @@ export const findTrendingMovies = async (timeWindow: "day" | "week"): Promise<Tm
     console.error(err);
   }
 }
+
+export const discoverMovies = async (params?: {
+  page: number;
+  language?: string;
+  region?: string;
+  with_origin_country?: string;
+  sort_by?: Tmdb.DiscoverMovieSortBy
+}): Promise<Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined> => {
+  try {
+    const query = qs.stringify(params);
+    const res = await fetch(API_URL + "/3/discover/movie?" + query, {
+      headers: {
+        'Content-Type': "application/json",
+        'Authorization': `Bearer ${API_KEY}`
+    }});
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+
+export const findTopRatedMovies = async (params?: {
+  page: number;
+  language?: string;
+  region?: string;
+}): Promise<Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined> => {
+  try {
+    const query = qs.stringify(params);
+    const res = await fetch(API_URL + "/3/movie/top_rated?" + query, {
+      headers: {
+        'Content-Type': "application/json",
+        'Authorization': `Bearer ${API_KEY}`
+    }});
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+};

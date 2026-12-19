@@ -40,14 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
     >
       <TanstackProvider>
-        <body className="min-h-full flex flex-col w-full"
-          style={{
-            backgroundImage: `url(/images/background.png)`,
-            backgroundSize: "contain",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-          }}
-        >
+        <body className="min-h-full flex flex-col w-full">
           <Navbar />
           {children}
           <Footer />
