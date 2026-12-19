@@ -1,59 +1,36 @@
-import { queryOptions} from "@tanstack/react-query";
+import { queryOptions } from "@tanstack/react-query";
 import { tmdbApi } from "../api";
+import type { Hooks } from "../types";
 
-type PopularMovieListData = Awaited<
-  ReturnType<typeof tmdbApi.findPopularMovieList>
->;
 export const popularMovieListOptions = (
   params?: Parameters<typeof tmdbApi.findPopularMovieList>[0],
-  options?: Omit<
-    Parameters<
-      typeof queryOptions<PopularMovieListData, Error, PopularMovieListData>
-    >[0],
-    "queryKey" | "queryFn"
-  >,
+  options?: Hooks.ExtraQueryOptions<Hooks.ApiData<typeof tmdbApi.findPopularMovieList>>
 ) => {
   return queryOptions({
     ...options,
-    queryKey: ["tmdb-popular-movie-list"],
+    queryKey: ["tmdb-popular-movie-list", params],
     queryFn: async () => await tmdbApi.findPopularMovieList(params),
   });
 };
 
-type MovieDetailData= Awaited<
-  ReturnType<typeof tmdbApi.findMovieDetail>
->;
 export const movieDetailOptions = (
   id: string,
-  options?: Omit<
-    Parameters<
-      typeof queryOptions<MovieDetailData, Error, MovieDetailData>
-    >[0],
-    "queryKey" | "queryFn"
-  >,
+  options?: Hooks.ExtraQueryOptions<Hooks.ApiData<typeof tmdbApi.findMovieDetail>>
 ) => {
   return queryOptions({
     ...options,
-    queryKey: ["tmdb-movie-detail"],
+    queryKey: ["tmdb-movie-detail", id],
     queryFn: async () => await tmdbApi.findMovieDetail(id),
   });
 };
 
-type MovieCreditsData= Awaited<
-  ReturnType<typeof tmdbApi.findMovieCredits>
->;
 export const movieCreditsOptions = (
   movieId: string,
-  options?: Omit<
-    Parameters<
-      typeof queryOptions<MovieCreditsData, Error, MovieCreditsData>
-    >[0],
-    "queryKey" | "queryFn"
-  >,
+  options?: Hooks.ExtraQueryOptions<Hooks.ApiData<typeof tmdbApi.findMovieCredits>>
 ) => {
   return queryOptions({
     ...options,
-    queryKey: ["tmdb-movie-credits"],
+    queryKey: ["tmdb-movie-credits", movieId],
     queryFn: async () => await tmdbApi.findMovieCredits(movieId),
   });
 };

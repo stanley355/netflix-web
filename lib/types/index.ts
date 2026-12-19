@@ -1,1 +1,2 @@
-export * as tmdb from './tmdb'
+export * as Tmdb from './tmdb'
+export * as Hooks from './hooks'

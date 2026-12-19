@@ -1,13 +1,11 @@
 "use client";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { env } from "@/lib/env";
 import { movieDetailOptions } from "@/lib/hooks/tmdb";
-import { tmdb } from "@/lib/types";
+import type { Tmdb } from "@/lib/types";
 import { useQuery } from "@tanstack/react-query";
-import { cn } from "cn";
-import Link from "next/link";
-import React, { useState } from "react";
+import { useState } from "react";
 import { TbStar } from "react-icons/tb";
 
 const MovieIframe = ({ movieId }: { movieId: string }) => {
@@ -28,7 +26,7 @@ const MoviePreview = ({
   movie,
   onWatchClick,
 }: {
-  movie: tmdb.MovieDetail;
+  movie: Tmdb.MovieDetail;
   onWatchClick: () => void;
 }) => {
   return (

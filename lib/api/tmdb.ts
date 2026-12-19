@@ -2,7 +2,7 @@
 
 import { env } from "../env";
 import qs from "node:querystring";
-import { tmdb } from "../types";
+import type { Tmdb } from "../types";
 
 const API_URL = env.NEXT_PUBLIC_TMDB_API_URL;
 const API_KEY = env.TMDB_API_READ_ACCESS_TOKEN;
@@ -11,11 +11,12 @@ export const findPopularMovieList = async (params?: {
   page?: number;
   language?: string;
   region?: string;
-}): Promise<tmdb.MovieListResponse<tmdb.MovieResult> | undefined> => {
+}): Promise<Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined> => {
   try {
     const query = qs.stringify(params);
     const res = await fetch(API_URL + "/3/movie/popular?" + query, {
       headers: {
+        'Content-Type': "application/json",
         'Authorization': `Bearer ${API_KEY}`
     }});
     return await res.json();
@@ -24,10 +25,11 @@ export const findPopularMovieList = async (params?: {
   }
 };
 
-export const findMovieDetail = async (id: string): Promise<tmdb.MovieDetail | undefined> => {
+export const findMovieDetail = async (id: string): Promise<Tmdb.MovieDetail | undefined> => {
   try {
     const res = await fetch(API_URL + "/3/movie/" + id, {
       headers: {
+        'Content-Type': "application/json",
         'Authorization': `Bearer ${API_KEY}`
     }});
     return await res.json();
@@ -36,10 +38,11 @@ export const findMovieDetail = async (id: string): Promise<tmdb.MovieDetail | un
   }
 }
 
-export const findMovieCredits = async (movieId: string): Promise<tmdb.MovieCastResponse | undefined> => {
+export const findMovieCredits = async (movieId: string): Promise<Tmdb.MovieCastResponse | undefined> => {
   try {
     const res = await fetch(API_URL + "/3/movie/" + movieId + "/credits", {
       headers: {
+        'Content-Type': "application/json",
         'Authorization': `Bearer ${API_KEY}`
     }});
     return await res.json();

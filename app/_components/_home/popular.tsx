@@ -9,16 +9,14 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
 } from "@/components/ui/carousel";
 import { cn } from "cn";
 import { buttonVariants } from "@/components/ui/button";
 import Autoplay from "embla-carousel-autoplay"
-import { tmdb } from "@/lib/types";
+import type { Tmdb } from "@/lib/types";
 
 
-const MovieCarousel = ({results}: {results: tmdb.MovieResult[]}) => {
+const MovieCarousel = ({results}: {results: Tmdb.MovieResult[]}) => {
   return (
     <Carousel className="w-full"
       plugins={[
