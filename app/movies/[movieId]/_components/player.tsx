@@ -7,8 +7,9 @@ import type { Tmdb } from "@/lib/types";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { TbStar } from "react-icons/tb";
+import { Preview } from "./preview";
 
-const MovieIframe = ({ movieId }: { movieId: string }) => {
+const Iframe = ({ movieId }: { movieId: string }) => {
   const url = env.NEXT_PUBLIC_VIDY_URL + "/movie/" + movieId;
   return (
     <div className="h-[60vh] sm:h-[75vh]">
@@ -22,54 +23,9 @@ const MovieIframe = ({ movieId }: { movieId: string }) => {
   );
 };
 
-const MoviePreview = ({
-  movie,
-  onWatchClick,
-}: {
-  movie: Tmdb.MovieDetail;
-  onWatchClick: () => void;
-}) => {
-  return (
-    <div
-      className="h-[60vh]"
-      style={{
-        backgroundImage: `url(${env.NEXT_PUBLIC_TMDB_IMAGE_URL}/original/${movie.backdrop_path})`,
-        backgroundSize: "cover",
-        backgroundPosition: "top",
-        backgroundRepeat: "no-repeat",
-      }}
-    >
-      <div className="px-4">
-        <div
-          className="
-            flex flex-col  p-4 rounded mt-40 mx-auto sm:mx-0 sm:max-w-96 lg:max-w-[35%] sm:mt-60  xl:ml-20 2xl:ml-40
-            bg-primary/20 text-primary-foreground backdrop-blur backdrop-saturate-150
-          "
-        >
-          <h3 className="font-bold line-clamp-1 xl:text-lg">{movie.title}</h3>
-          <ul className="text-xs my-1 font-geist-sans flex items-center list-disc gap-1 list-inside">
-            {movie.genres.map((m) => (
-              <li key={m.name}>{m.name}</li>
-            ))}
-          </ul>
-          <div className="flex items-center gap-2 text-xs mb-1 xl:text-sm">
-            <TbStar className="text-yellow-500" />
-            <span>
-              {movie.vote_average} / {movie.vote_count} reviews
-            </span>
-          </div>
-          <p className="text-xs line-clamp-5 xl:text-sm">{movie.overview}</p>
 
-          <Button onClick={onWatchClick} className="w-fit mt-4 ">
-            Watch Now
-          </Button>
-        </div>
-      </div>
-    </div>
-  );
-};
 
-export const MoviePlayer = ({ movieId }: { movieId: string }) => {
+export const Player = ({ movieId }: { movieId: string }) => {
   const [showPlayer, setShowPlayer] = useState(false);
   const { data, isLoading } = useQuery(movieDetailOptions(movieId));
   if (isLoading) {
@@ -85,10 +41,10 @@ export const MoviePlayer = ({ movieId }: { movieId: string }) => {
   }
 
   if (showPlayer) {
-   return  <MovieIframe movieId={movieId} />
+   return  <Iframe movieId={movieId} />
   }
 
   return (
-        <MoviePreview movie={data} onWatchClick={() => setShowPlayer(true)} />
+    <Preview movie={data} onWatchClick={() => setShowPlayer(true)} />
   );
 };

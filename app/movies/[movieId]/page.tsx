@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { MoviePlayer } from "./_components/player";
+import { Player } from "./_components/player";
 import { Credits } from "./_components/credits";
 
 type PageProps = {
@@ -12,7 +12,7 @@ async function MovieDetailPage({ params }: { params: Promise<{ movieId: string }
   if (!movieId) notFound();
 
   return <div className="flex flex-col gap-4">
-  <MoviePlayer movieId={movieId} />
+  <Player movieId={movieId} />
   <Credits movieId={movieId} />
   </div>
 }
