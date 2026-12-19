@@ -5,10 +5,9 @@ export type MovieListResponse<T> = {
   total_results: number;
 };
 
-export type MovieResult = {
+export type Movie = {
   adult: boolean;
   backdrop_path: string;
-  genre_ids: number[];
   id: number;
   title: string;
   original_language: string;
@@ -21,11 +20,13 @@ export type MovieResult = {
   video: boolean;
   vote_average: number;
   vote_count: number;
+}
+
+export type MovieResult = Movie & {
+  genre_ids: number[];
 };
 
-export type MovieDetail = {
-  adult: boolean;
-  backdrop_path: string;
+export type MovieDetail = Movie & {
   belongs_to_collection: {
     id: number;
     name: string;
@@ -38,14 +39,8 @@ export type MovieDetail = {
     name: string;
   }[];
   homepage: string;
-  id: number;
   imdb_id: string;
   origin_country: string[];
-  original_language: string;
-  original_title: string;
-  overview: string;
-  popularity: number;
-  poster_path: string;
   production_companies: {
     id: number;
     logo_path?: string;
@@ -56,10 +51,8 @@ export type MovieDetail = {
     iso_3166_1: string;
     name: string;
   }[];
-  release_date: string;
   revenue: number;
   runtime: number;
-  softcore: boolean;
   spoken_languages: {
     english_name: string;
     iso_639_1: string;
@@ -67,10 +60,6 @@ export type MovieDetail = {
   }[];
   status: string;
   tagline: string;
-  title: string;
-  video: boolean;
-  vote_average: number;
-  vote_count: number;
 };
 
 export type MovieCastResponse = {

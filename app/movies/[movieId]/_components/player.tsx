@@ -1,12 +1,9 @@
 "use client";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { env } from "@/lib/env";
 import { movieDetailOptions } from "@/lib/hooks/tmdb";
-import type { Tmdb } from "@/lib/types";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { TbStar } from "react-icons/tb";
 import { Preview } from "./preview";
 
 const Iframe = ({ movieId }: { movieId: string }) => {
