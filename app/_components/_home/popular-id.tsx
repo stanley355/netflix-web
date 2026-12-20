@@ -51,7 +51,6 @@ export const TrendingInIndoMovies = () => {
   const { data, isLoading } = useQuery(
     tmdbHooks.discoverMoviesOptions({
       page: 1,
-      language: "id",
       with_origin_country: "id",
       sort_by: Tmdb.DiscoverMovieSortBy.PopularityDesc,
     }),

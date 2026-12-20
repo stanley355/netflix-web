@@ -9,14 +9,14 @@ export const Navbar = () => {
       <div className="container mx-auto">
         <Link
           href="/"
-          className={cn(buttonVariants({ variant: "link", size: "icon-sm" }))}
+          className={cn(buttonVariants({ variant: "link", size: "lg" }))}
         >
           <Image
             src="/images/logo.png"
             alt="Pilm"
-            width={180}
-            height={180}
-            className="w-full h-auto"
+            width={36}
+            height={18}
+            className="w-full h-auto "
           />
         </Link>
       </div>

@@ -5,17 +5,17 @@ import Link from "next/link";
 
 export const Footer = () => {
   return (
-    <footer className="w-full p-4  bg-primary text-primary-foreground text-xs mt-16">
+    <footer className="w-full p-4  text-xs mt-16">
       <div className="container mx-auto flex flex-col sm:flex-row gap-4 sm:items-center justify-between ">
         <Link
           href="/"
-          className={cn(buttonVariants({ variant: "link", size: "icon-sm" }))}
+          className={cn(buttonVariants({ variant: "link", size: "lg" }))}
         >
           <Image
             src="/images/logo.png"
             alt="Pilm"
-            width={180}
-            height={180}
+            width={36}
+            height={18}
             className="w-full h-auto"
           />
         </Link>

@@ -14,6 +14,7 @@ export const Preview = ({
   const runtime = minuteToHour(movie.runtime);
   return (
     <div
+      className="h-[75vh] relative "
       style={{
         backgroundImage: `url(${env.NEXT_PUBLIC_TMDB_IMAGE_URL}/original/${movie.backdrop_path})`,
         backgroundSize: "cover",
@@ -21,7 +22,7 @@ export const Preview = ({
         backgroundRepeat: "no-repeat",
       }}
     >
-      <div className="bg-primary/20 backdrop-blur p-4 mt-80">
+      <div className="bg-primary/20 backdrop-blur p-4 absolute bottom-0 left-0 w-full ">
         <div className="lg:max-w-[50vw] mx-auto">
           <p className="italic text-xs lg:text-sm">{movie.tagline}</p>
           <h3 className="line-clamp-1 font-bold text-lg lg:text-xl">{movie.title}</h3>
