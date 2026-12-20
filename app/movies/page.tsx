@@ -1,0 +1,28 @@
+import { Tmdb } from "@/lib/types";
+import { Movies } from "./_shared/movies";
+import { Suspense } from "react";
+import { PopularMovies } from "./_shared/popular";
+
+
+type PageProps = {
+    searchParams: Promise<Tmdb.DiscoverMoviesFilter>;
+};
+
+async function MoviesPage({searchParams}: PageProps)  {
+  const params = await searchParams;
+  return (
+    <main className="flex flex-col gap-16">
+      <PopularMovies />
+      <Movies filter={params}  />
+    </main>
+  );
+}
+
+export default async function Page({searchParams}: PageProps) {
+
+  return (
+    <Suspense fallback={<></>}>
+      <MoviesPage searchParams={searchParams}  />
+    </Suspense>
+  );
+}

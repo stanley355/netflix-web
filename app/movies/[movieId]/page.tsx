@@ -7,11 +7,7 @@ type PageProps = {
   params: Promise<{ movieId: string }>;
 };
 
-async function MovieDetailPage({
-  params,
-}: {
-  params: Promise<{ movieId: string }>;
-}) {
+async function MovieDetailPage({params}: PageProps) {
   const { movieId } = await params;
   if (!movieId) notFound();
 

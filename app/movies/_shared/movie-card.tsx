@@ -1,7 +1,8 @@
 import { env } from "@/lib/env";
 import { Tmdb } from "@/lib/types";
 import Link from "next/link";
-import { TbEye, TbStar } from "react-icons/tb";
+import { MdReviews } from "react-icons/md";
+import { TbStar } from "react-icons/tb";
 
 export const MovieCard = ({
   movie,
@@ -28,7 +29,7 @@ export const MovieCard = ({
             {movie.vote_average}
           </span>
           <span className="flex items-center gap-1">
-            <TbEye />
+            <MdReviews />
             {movie.vote_count}
           </span>
         </div>

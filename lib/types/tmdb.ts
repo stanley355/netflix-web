@@ -20,7 +20,7 @@ export type Movie = {
   video: boolean;
   vote_average: number;
   vote_count: number;
-}
+};
 
 export type MovieResult = Movie & {
   genre_ids: number[];
@@ -63,53 +63,66 @@ export type MovieDetail = Movie & {
 };
 
 export type MovieCastResponse = {
-  id: number
-  cast: Cast[]
-  crew: Crew[]
-}
+  id: number;
+  cast: Cast[];
+  crew: Crew[];
+};
 
 export type Cast = {
-  adult: boolean
-  gender: number
-  id: number
-  known_for_department: string
-  name: string
-  original_name: string
-  popularity: number
-  profile_path?: string
-  cast_id: number
-  character: string
-  credit_id: string
-  order: number
-}
+  adult: boolean;
+  gender: number;
+  id: number;
+  known_for_department: string;
+  name: string;
+  original_name: string;
+  popularity: number;
+  profile_path?: string;
+  cast_id: number;
+  character: string;
+  credit_id: string;
+  order: number;
+};
 
 export type Crew = {
-  adult: boolean
-  gender: number
-  id: number
-  known_for_department: string
-  name: string
-  original_name: string
-  popularity: number
-  profile_path?: string
-  credit_id: string
-  department: string
-  job: string
-}
+  adult: boolean;
+  gender: number;
+  id: number;
+  known_for_department: string;
+  name: string;
+  original_name: string;
+  popularity: number;
+  profile_path?: string;
+  credit_id: string;
+  department: string;
+  job: string;
+};
 
 export enum DiscoverMovieSortBy {
-  OriginalTitleAsc = 'original_title.asc',
-  OriginalTitleDesc = 'original_title.desc',
-  PopularityAsc = 'popularity.asc',
-  PopularityDesc = 'popularity.desc',
-  RevenueAsc = 'revenue.asc',
-  RevenueDesc = 'revenue.desc',
-  PrimaryReleaseDateAsc = 'primary_release_date.asc',
-  PrimaryReleaseDateDesc = 'primary_release_date.desc',
-  TitleAsc = 'title.asc',
-  TitleDesc = 'title.desc',
-  VoteAverageAsc = 'vote_average.asc',
-  VoteAverageDesc = 'vote_average.desc',
-  VoteCountAsc = 'vote_count.asc',
-  VoteCountDesc = 'vote_count.desc',
+  OriginalTitleAsc = "original_title.asc",
+  OriginalTitleDesc = "original_title.desc",
+  PopularityAsc = "popularity.asc",
+  PopularityDesc = "popularity.desc",
+  RevenueAsc = "revenue.asc",
+  RevenueDesc = "revenue.desc",
+  PrimaryReleaseDateAsc = "primary_release_date.asc",
+  PrimaryReleaseDateDesc = "primary_release_date.desc",
+  TitleAsc = "title.asc",
+  TitleDesc = "title.desc",
+  VoteAverageAsc = "vote_average.asc",
+  VoteAverageDesc = "vote_average.desc",
+  VoteCountAsc = "vote_count.asc",
+  VoteCountDesc = "vote_count.desc",
 }
+
+export type DiscoverMoviesFilter = {
+  page: number;
+  language?: string;
+  region?: string;
+  with_origin_country?: string;
+  sort_by?: DiscoverMovieSortBy;
+  "vote_average.gte"?: number;
+  "vote_count.gte"?: number;
+  with_genres?: string;
+  year?: number;
+  primary_release_year?: number
+};

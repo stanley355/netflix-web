@@ -64,13 +64,7 @@ export const findTrendingMovies = async (timeWindow: "day" | "week"): Promise<Tm
   }
 }
 
-export const discoverMovies = async (params?: {
-  page: number;
-  language?: string;
-  region?: string;
-  with_origin_country?: string;
-  sort_by?: Tmdb.DiscoverMovieSortBy
-}): Promise<Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined> => {
+export const discoverMovies = async (params?: Tmdb.DiscoverMoviesFilter): Promise<Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined> => {
   try {
     const query = qs.stringify(params);
     const res = await fetch(API_URL + "/3/discover/movie?" + query, {

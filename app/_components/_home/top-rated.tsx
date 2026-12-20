@@ -8,7 +8,7 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 import { Tmdb } from "@/lib/types";
-import { MovieCard } from "../_shared/movie-card";
+import { MovieCard } from "../../movies/_shared/movie-card";
 
 const TopRatedCarousel = ({ results }: { results: Tmdb.MovieResult[] }) => {
   return (
@@ -56,7 +56,7 @@ export const TopRatedMovies = () => {
 
   return (
     <section className="p-4 flex flex-col gap-8">
-      <h3 className="text-xl">Top Rated</h3>
+      <h3 className="text-xl font-bold">Top Rated</h3>
       <TopRatedList isLoading={isLoading} data={data} />
     </section>
   );

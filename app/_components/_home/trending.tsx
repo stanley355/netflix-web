@@ -13,7 +13,7 @@ import {
   NativeSelectOption,
 } from "@/components/ui/native-select";
 import { useState } from "react";
-import { MovieCard } from "../_shared/movie-card";
+import { MovieCard } from "../../movies/_shared/movie-card";
 
 const TrendingCarousel = ({ results }: { results: Tmdb.MovieResult[] }) => {
   return (
@@ -55,7 +55,7 @@ export const TrendingMovies = () => {
   return (
     <section className="p-4 flex flex-col gap-8">
       <div className="flex items-center justify-between gap-4 ">
-        <h3 className="text-xl">Trending Movies</h3>
+        <h3 className="text-xl font-bold">Trending Movies</h3>
         <NativeSelect
           defaultValue={timeWindow}
           onChange={(e) => setTimeWindow(e.target.value as "day" | "week")}

@@ -8,7 +8,7 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 import { Tmdb } from "@/lib/types";
-import { MovieCard } from "../_shared/movie-card";
+import { MovieCard } from "../../movies/_shared/movie-card";
 
 const TrendingCarousel = ({ results }: { results: Tmdb.MovieResult[] }) => {
   return (
@@ -51,6 +51,7 @@ export const TrendingInIndoMovies = () => {
   const { data, isLoading } = useQuery(
     tmdbHooks.discoverMoviesOptions({
       page: 1,
+      language: "id",
       with_origin_country: "id",
       sort_by: Tmdb.DiscoverMovieSortBy.PopularityDesc,
     }),
@@ -58,7 +59,7 @@ export const TrendingInIndoMovies = () => {
 
   return (
     <section className="p-4 flex flex-col gap-8">
-      <h3 className="text-xl">Trending in Indonesia</h3>
+      <h3 className="text-xl font-bold">Trending in Indonesia</h3>
       <TrendingList isLoading={isLoading} data={data} />
     </section>
   );
