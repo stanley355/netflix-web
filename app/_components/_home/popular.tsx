@@ -26,7 +26,7 @@ const Preview = ({ movie }: { movie: Tmdb.MovieResult }) => {
         backgroundRepeat: "no-repeat",
       }}
     >
-      <div className="bg-primary/20 backdrop-blur p-4 absolute bottom-0 left-0 w-full ">
+      <div className="bg-primary/50 backdrop-blur-lg p-4 absolute bottom-0 left-0 w-full ">
         <div className="lg:max-w-[50vw] mx-auto ">
           <h3 className="font-bold line-clamp-1 text-lg lg:text-xl">
             {movie.title}
