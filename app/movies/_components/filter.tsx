@@ -31,15 +31,15 @@ export const FilterForm = ({
   filter,
 }: {
   onSubmission: () => void;
-  filter: Tmdb.DiscoverMoviesFilter;
+  filter: Partial<Tmdb.DiscoverMoviesFilter>;
 }) => {
   const router = useRouter();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      genre: filter.with_genres,
-      country: filter.with_origin_country,
-      year: filter.primary_release_year
+      genre: filter?.with_genres ?? "",
+      country: filter?.with_origin_country ?? "",
+      year: filter?.primary_release_year
         ? String(filter.primary_release_year)
         : "",
     },

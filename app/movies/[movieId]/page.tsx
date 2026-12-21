@@ -2,12 +2,13 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Player } from "./_components/player";
 import { Credits } from "./_components/credits";
+import { Recommendations } from "./_components/recommendation";
 
 type PageProps = {
   params: Promise<{ movieId: string }>;
 };
 
-async function MovieDetailPage({params}: PageProps) {
+async function MovieDetailPage({ params }: PageProps) {
   const { movieId } = await params;
   if (!movieId) notFound();
 
@@ -15,6 +16,7 @@ async function MovieDetailPage({params}: PageProps) {
     <div className="flex flex-col ">
       <Player movieId={movieId} />
       <Credits movieId={movieId} />
+      <Recommendations movieId={movieId} />
     </div>
   );
 }

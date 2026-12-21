@@ -17,11 +17,13 @@ export const Navbar = () => {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
   return (
     <nav
       className={cn(
         "fixed top-0 left-0 w-full z-10 p-2",
-        scrolled && "bg-background/50 backdrop-blur-xl top-2 left-[50%] rounded container border translate-x-[-50%]",
+        scrolled &&
+          "bg-background/50 backdrop-blur-xl top-2 left-[50%] rounded container border translate-x-[-50%]",
       )}
     >
       <div className="container mx-auto">

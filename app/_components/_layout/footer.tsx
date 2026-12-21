@@ -14,8 +14,8 @@ export const Footer = () => {
           <Image
             src="/images/logo.png"
             alt="Pilm"
-            width={36}
-            height={18}
+            width={24}
+            height={12}
             className="w-full h-auto"
           />
         </Link>

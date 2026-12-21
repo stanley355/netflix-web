@@ -13,20 +13,18 @@ import {
   NativeSelectOption,
 } from "@/components/ui/native-select";
 import { useState } from "react";
-import { MovieCard } from "../../movies/_shared/movie-card";
+import { MovieCard } from "../../movies/_components/movie-card";
 
 const TrendingCarousel = ({ results }: { results: Tmdb.MovieResult[] }) => {
   return (
-    <Carousel className="w-full max-w-screen">
+    <Carousel className="w-full">
       <CarouselContent className="ml-1">
         {results.map((movie, index) => (
           <CarouselItem
             key={movie.title}
             className="basis-1/2 pl-1 sm:basis-1/4 lg:basis-1/6 xl:basis-1/8 2xl:basis-1/10"
           >
-            <div className="pl-2 ">
               <MovieCard movie={movie} index={index}/>
-            </div>
           </CarouselItem>
         ))}
       </CarouselContent>

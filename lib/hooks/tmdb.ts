@@ -4,7 +4,9 @@ import type { Hooks } from "../types";
 
 export const popularMovieListOptions = (
   params: Parameters<typeof tmdbApi.findPopularMovieList>[0],
-  options?: Hooks.ExtraQueryOptions<Hooks.ApiData<typeof tmdbApi.findPopularMovieList>>
+  options?: Hooks.ExtraQueryOptions<
+    Hooks.ApiData<typeof tmdbApi.findPopularMovieList>
+  >,
 ) => {
   return queryOptions({
     ...options,
@@ -15,7 +17,9 @@ export const popularMovieListOptions = (
 
 export const movieDetailOptions = (
   id: string,
-  options?: Hooks.ExtraQueryOptions<Hooks.ApiData<typeof tmdbApi.findMovieDetail>>
+  options?: Hooks.ExtraQueryOptions<
+    Hooks.ApiData<typeof tmdbApi.findMovieDetail>
+  >,
 ) => {
   return queryOptions({
     ...options,
@@ -26,7 +30,9 @@ export const movieDetailOptions = (
 
 export const movieCreditsOptions = (
   movieId: string,
-  options?: Hooks.ExtraQueryOptions<Hooks.ApiData<typeof tmdbApi.findMovieCredits>>
+  options?: Hooks.ExtraQueryOptions<
+    Hooks.ApiData<typeof tmdbApi.findMovieCredits>
+  >,
 ) => {
   return queryOptions({
     ...options,
@@ -35,9 +41,11 @@ export const movieCreditsOptions = (
   });
 };
 
-export const trendingMovieOptions= (
+export const trendingMovieOptions = (
   timeWindow: Parameters<typeof tmdbApi.findTrendingMovies>[0],
-  options?: Hooks.ExtraQueryOptions<Hooks.ApiData<typeof tmdbApi.findTrendingMovies>>
+  options?: Hooks.ExtraQueryOptions<
+    Hooks.ApiData<typeof tmdbApi.findTrendingMovies>
+  >,
 ) => {
   return queryOptions({
     ...options,
@@ -46,9 +54,11 @@ export const trendingMovieOptions= (
   });
 };
 
-export const discoverMoviesOptions= (
+export const discoverMoviesOptions = (
   params: Parameters<typeof tmdbApi.discoverMovies>[0],
-  options?: Hooks.ExtraQueryOptions<Hooks.ApiData<typeof tmdbApi.discoverMovies>>
+  options?: Hooks.ExtraQueryOptions<
+    Hooks.ApiData<typeof tmdbApi.discoverMovies>
+  >,
 ) => {
   return queryOptions({
     ...options,
@@ -59,11 +69,28 @@ export const discoverMoviesOptions= (
 
 export const topRatedMoviesOptions = (
   params: Parameters<typeof tmdbApi.findTopRatedMovies>[0],
-  options?: Hooks.ExtraQueryOptions<Hooks.ApiData<typeof tmdbApi.findTopRatedMovies>>
+  options?: Hooks.ExtraQueryOptions<
+    Hooks.ApiData<typeof tmdbApi.findTopRatedMovies>
+  >,
 ) => {
   return queryOptions({
     ...options,
     queryKey: ["tmdb-top-rated-movies", params],
     queryFn: async () => await tmdbApi.findTopRatedMovies(params),
+  });
+};
+
+export const movieRecommendationsOptions = (
+  movieId: string,
+  params: Parameters<typeof tmdbApi.findMovieRecommendations>[1],
+  options?: Hooks.ExtraQueryOptions<
+    Hooks.ApiData<typeof tmdbApi.findTopRatedMovies>
+  >,
+) => {
+  return queryOptions({
+    ...options,
+    queryKey: ["tmdb-movie-recommendations", movieId, params],
+    queryFn: async () =>
+      await tmdbApi.findMovieRecommendations(movieId, params),
   });
 };

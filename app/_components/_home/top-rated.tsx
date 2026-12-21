@@ -8,7 +8,7 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 import { Tmdb } from "@/lib/types";
-import { MovieCard } from "../../movies/_shared/movie-card";
+import { MovieCard } from "../../movies/_components/movie-card";
 
 const TopRatedCarousel = ({ results }: { results: Tmdb.MovieResult[] }) => {
   return (

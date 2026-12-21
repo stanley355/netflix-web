@@ -5,46 +5,57 @@ import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import Image from "next/image";
 import { env } from "@/lib/env";
+import { MovieCastResponse } from "@/lib/types/tmdb";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel";
+
+const CreditsCarousel = ({ data }: { data: MovieCastResponse | undefined }) => {
+  if (!data) {
+    return <>Something went wrong</>;
+  }
+  return (
+    <Carousel className="w-full">
+      <CarouselContent className="ml-1">
+        {data.cast.map((cast) => (
+          <CarouselItem
+            key={cast.credit_id}
+            className="basis-1/3 pl-1 sm:basis-1/4 lg:basis-1/6 xl:basis-1/8 2xl:basis-1/10"
+          >
+              <Link href={`/casts/${cast.id}`} className="flex flex-col gap-4 items-center border border-transparent hover:border-border py-2 rounded">
+                <Image
+                  src={`${env.NEXT_PUBLIC_TMDB_IMAGE_URL}/original/${cast.profile_path}`}
+                  alt={cast.name}
+                  width={200}
+                  height={200}
+                  className="rounded-full size-24 object-cover"
+                />
+
+                <div className="text-xs text-center">
+                  <p className="font-bold line-clamp-2">{cast.character}</p>
+                  <p className="italic line-clamp-1">{cast.name}</p>
+                </div>
+              </Link>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+    </Carousel>
+  );
+};
 
 export const Credits = ({ movieId }: { movieId: string }) => {
   const { data, isLoading } = useQuery(tmdbHooks.movieCreditsOptions(movieId));
 
-  if (isLoading) {
-    return <Skeleton className="w-full h-96 animate-pulse" />
-  }
-
-  if (!data) {
-    return <></>;
-  }
-
   return (
-    <div className="flex flex-col gap-4 px-4 py-16">
-      <div className="text-lg font-bold">Cast</div>
-      <div className="flex flex-row gap-4 overflow-x-scroll">
-        {data.cast.map((cast) => (
-          <Link
-            href={`/casts/${cast.id}`}
-            key={cast.id}
-            className="flex flex-col gap-4"
-          >
-            <div className="size-20">
-              <Image
-                src={
-                  env.NEXT_PUBLIC_TMDB_IMAGE_URL +
-                  "/original" +
-                  cast.profile_path
-                }
-                alt={cast.name}
-                width={200}
-                height={200}
-                className="rounded w-full h-full object-cover"
-              />
-            </div>
-            <div className="text-sm font-bold">{cast.character}</div>
-            <div className="text-xs italic">{cast.name}</div>
-          </Link>
-        ))}
-      </div>
+    <div className="flex flex-col gap-4 p-4">
+      <h3 className="text-lg font-bold">Cast</h3>
+      {isLoading ? (
+        <Skeleton className="w-full h-96 animate-pulse" />
+      ) : (
+        <CreditsCarousel data={data} />
+      )}
     </div>
   );
 };
