@@ -120,7 +120,13 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+
+    /* Firefox & Modern Standard Browsers */
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-foreground);
   }
+
+
   body {
     @apply bg-background text-foreground;
   }

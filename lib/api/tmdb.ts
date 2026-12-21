@@ -134,13 +134,29 @@ export const findMovieRecommendations = async (
 export const findPersonDetail = async (
   personId: string,
   params?: Partial<{
-    append_to_response: "movie_credits"
-  }>
+    append_to_response: "movie_credits";
+  }>,
 ): Promise<Tmdb.PersonDetail | undefined> => {
   const query = qs.stringify(params);
 
   try {
     const res = await fetch(API_URL + `/3/person/${personId}?` + query, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${API_KEY}`,
+      },
+    });
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+export const searchMovie = async (params: {query: string}): Promise<Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined> => {
+  const queryString = qs.stringify(params);
+
+  try {
+    const res = await fetch(API_URL + `/3/search/movie?` + queryString, {
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${API_KEY}`,

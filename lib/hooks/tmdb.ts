@@ -108,3 +108,17 @@ export const personDetailOptions = (
     queryFn: async () => await tmdbApi.findPersonDetail(personId, params),
   });
 };
+
+export const searchMovieOptions = (
+  params: Parameters<typeof tmdbApi.searchMovie>[0],
+  options?: Hooks.ExtraQueryOptions<
+    Hooks.ApiData<typeof tmdbApi.searchMovie>
+  >,
+) => {
+  return queryOptions({
+    ...options,
+    enabled: !!params.query,
+    queryKey: ["tmdb-search-movie", params],
+    queryFn: async () => await tmdbApi.searchMovie(params)
+  });
+};

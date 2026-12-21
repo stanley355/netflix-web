@@ -4,6 +4,7 @@ import { cn } from "cn";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { SearchDialog } from "./search/dialog";
 
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -22,12 +23,12 @@ export const Navbar = () => {
     <nav
       className={cn(
         "fixed top-0 left-0 w-full z-10 p-2",
-        "transition-[top,max-width,width,padding,border-radius,background-color,border-color,box-shadow] duration-300 ease-in-out",
+        "transition-[background-color] duration-300 ease-in-out",
         scrolled &&
-          "bg-background/25 backdrop-blur-xl container lg:top-2 left-[50%] lg:rounded-full border translate-x-[-50%]",
+          "bg-background/25 backdrop-blur-xl ",
       )}
     >
-      <div className="container mx-auto">
+      <div className="container mx-auto flex items-center justify-between">
         <Link
           href="/"
           className={cn(buttonVariants({ variant: "link", size: "lg" }), "size-fit")}
@@ -40,6 +41,8 @@ export const Navbar = () => {
             className="w-full h-auto "
           />
         </Link>
+
+        <SearchDialog />
       </div>
     </nav>
   );
