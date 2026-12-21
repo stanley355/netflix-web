@@ -22,7 +22,7 @@ export const Preview = ({
         backgroundRepeat: "no-repeat",
       }}
     >
-      <div className="bg-primary/50 backdrop-blur-lg p-4 absolute bottom-0 left-0 w-full ">
+      <div className="bg-primary/25 backdrop-blur-lg p-4 absolute bottom-0 left-0 w-full ">
         <div className="lg:max-w-[50vw] mx-auto">
           <p className="italic text-xs lg:text-sm">{movie.tagline}</p>
           <h3 className="line-clamp-1 font-bold text-lg lg:text-xl">{movie.title}</h3>
