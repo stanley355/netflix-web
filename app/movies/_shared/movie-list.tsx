@@ -1,4 +1,4 @@
-import { MovieCard } from "../_components/movie-card";
+import { MovieCard } from "./movie-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tmdb } from "@/lib/types";
 

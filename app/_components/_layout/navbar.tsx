@@ -22,20 +22,21 @@ export const Navbar = () => {
     <nav
       className={cn(
         "fixed top-0 left-0 w-full z-10 p-2",
+        "transition-[top,max-width,width,padding,border-radius,background-color,border-color,box-shadow] duration-300 ease-in-out",
         scrolled &&
-          "bg-background/50 backdrop-blur-xl top-2 left-[50%] rounded container border translate-x-[-50%]",
+          "bg-background/50 backdrop-blur-xl container lg:top-2 left-[50%] lg:rounded-full border translate-x-[-50%]",
       )}
     >
       <div className="container mx-auto">
         <Link
           href="/"
-          className={cn(buttonVariants({ variant: "link", size: "lg" }))}
+          className={cn(buttonVariants({ variant: "link", size: "lg" }), "size-fit")}
         >
           <Image
             src="/images/logo.png"
             alt="Pilm"
-            width={36}
-            height={18}
+            width={64}
+            height={32}
             className="w-full h-auto "
           />
         </Link>

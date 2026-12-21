@@ -24,7 +24,7 @@ const CreditsCarousel = ({ data }: { data: MovieCastResponse | undefined }) => {
             key={cast.credit_id}
             className="basis-1/3 pl-1 sm:basis-1/4 lg:basis-1/6 xl:basis-1/8 2xl:basis-1/10"
           >
-              <Link href={`/casts/${cast.id}`} className="flex flex-col gap-4 items-center border border-transparent hover:border-border py-2 rounded">
+              <Link href={`/credits/${cast.id}`} className="flex flex-col gap-4 items-center border border-transparent hover:border-border py-2 rounded">
                 <Image
                   src={`${env.NEXT_PUBLIC_TMDB_IMAGE_URL}/original/${cast.profile_path}`}
                   alt={cast.name}

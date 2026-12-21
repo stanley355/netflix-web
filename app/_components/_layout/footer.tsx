@@ -14,14 +14,14 @@ export const Footer = () => {
           <Image
             src="/images/logo.png"
             alt="Pilm"
-            width={24}
-            height={12}
-            className="w-full h-auto"
+            width={64}
+            height={32}
+            className="w-full h-auto object-cover"
           />
         </Link>
 
         <div className="flex flex-col gap-2">
-          <p className="font-bold">Dibuat tanpa AI</p>
+          <p className="font-bold">DIBUAT TANPA AI</p>
           <p>
             PILM does not host, store, or distribute any media files. All
             content is automatically grabbed from third-party providers on the

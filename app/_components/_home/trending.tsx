@@ -13,7 +13,7 @@ import {
   NativeSelectOption,
 } from "@/components/ui/native-select";
 import { useState } from "react";
-import { MovieCard } from "../../movies/_components/movie-card";
+import { MovieCard } from "../../movies/_shared/movie-card";
 
 const TrendingCarousel = ({ results }: { results: Tmdb.MovieResult[] }) => {
   return (

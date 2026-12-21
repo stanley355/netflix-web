@@ -35,7 +35,7 @@ export const MovieCard = ({
         </div>
       </div>
 
-      <div className="text-sm line-clamp-1 lg:line-clamp-2">
+      <div className="text-sm line-clamp-2">
         <span>{movie.title}</span>
 
         {movie.release_date.split("-").length > 0 && (

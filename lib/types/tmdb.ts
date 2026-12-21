@@ -126,3 +126,30 @@ export type DiscoverMoviesFilter = {
   year?: number;
   primary_release_year?: number
 };
+
+export type PersonDetail = {
+  adult: boolean
+  also_known_as: string[]
+  biography: string
+  birthday: string
+  // deathday: any
+  gender: number
+  // homepage: any
+  id: number
+  imdb_id: string
+  known_for_department: string
+  name: string
+  place_of_birth: string
+  popularity: number
+  profile_path: string
+  movie_credits?: {
+    cast?: PersonDetailMovieCreditsCast[]
+  }
+}
+
+export type PersonDetailMovieCreditsCast = Movie & {
+  genre_ids: number[]
+  character: string;
+  credit_id: string;
+  order: number
+}
