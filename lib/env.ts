@@ -6,12 +6,14 @@ export const env = createEnv({
     TMDB_API_READ_ACCESS_TOKEN: z.string().min(1),
   },
   client: {
+    NEXT_PUBLIC_HOST_URL: z.string().min(1),
     NEXT_PUBLIC_TMDB_API_URL: z.string().min(1),
     NEXT_PUBLIC_TMDB_IMAGE_URL: z.string().min(1),
     NEXT_PUBLIC_VIDY_URL: z.string().min(1),
   },
   // If you're using Next.js < 13.4.4, you'll need to specify the runtimeEnv manually
   runtimeEnv: {
+    NEXT_PUBLIC_HOST_URL: process.env.NEXT_PUBLIC_HOST_URL,
     NEXT_PUBLIC_TMDB_API_URL: process.env.NEXT_PUBLIC_TMDB_API_URL,
     NEXT_PUBLIC_TMDB_IMAGE_URL: process.env.NEXT_PUBLIC_TMDB_IMAGE_URL,
     TMDB_API_READ_ACCESS_TOKEN: process.env.TMDB_API_READ_ACCESS_TOKEN,
