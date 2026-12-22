@@ -2,6 +2,8 @@ import { tmdbApi } from "@/lib/api";
 import { env } from "@/lib/env";
 import type { MetadataRoute } from "next";
 
+export const dynamic = 'force-dynamic';
+
 const BASE_URL = env.NEXT_PUBLIC_HOST_URL;
 
 export async function generateSitemaps() {
