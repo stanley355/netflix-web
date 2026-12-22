@@ -11,9 +11,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: env.NEXT_PUBLIC_HOST_URL,
       lastModified: new Date(lastMod),
     },
-    {
-      url: env.NEXT_PUBLIC_HOST_URL + "/movies",
-      lastModified: new Date(lastMod),
-    },
   ];
 }
