@@ -1,0 +1,14 @@
+services:
+  netflix-web:
+    container_name: netflix_web
+    image: 355355355/netflix-web
+    restart: on-failure
+    env_file:
+      - .env
+    ports:
+      - 3000:3000
+    networks:
+      - next_network
+networks:
+  next_network:
+    driver: bridge

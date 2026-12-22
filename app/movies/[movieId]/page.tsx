@@ -12,8 +12,6 @@ import {
   SEO_TITLE_FALLBACK,
 } from "@/lib/constants/seo-fallback";
 import { env } from "@/lib/env";
-import { cacheLife } from "next/cache";
-import { cacheTag } from "next/cache";
 
 type PageProps = {
   params: Promise<{ movieId: string }>;
@@ -22,10 +20,7 @@ type PageProps = {
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
-  "use cache";
   const { movieId } = await params;
-  cacheTag(`/movies/${movieId}`);
-  cacheLife("hours");
 
   const movie = await tmdbApi.findMovieDetail(movieId);
   if (movie) {

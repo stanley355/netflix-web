@@ -15,10 +15,7 @@ type PageProps = {
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
-  "use cache";
   const { creditId } = await params;
-  cacheTag(`/credits/${creditId}`);
-  cacheLife("hours");
 
   const credit = await tmdbApi.findPersonDetail(creditId);
   if (credit) {

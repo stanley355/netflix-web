@@ -5,9 +5,7 @@ import type { MetadataRoute } from "next";
 const BASE_URL = env.NEXT_PUBLIC_HOST_URL;
 
 export async function generateSitemaps() {
-  const movies = await tmdbApi.discoverMovies();
-
-  return Array.from({ length: movies?.total_pages ?? 1 }, (_, index) => ({
+  return Array.from({ length: 500 }, (_, index) => ({
     id: index + 1,
   }));
 }
@@ -15,18 +13,27 @@ export async function generateSitemaps() {
 export default async function sitemap(props: {
   id: Promise<number>;
 }): Promise<MetadataRoute.Sitemap> {
-  const pageNumber = Number(await props.id);
+  const pageNumber = Number(await props.id) || 1;
 
-  const movies = await tmdbApi.discoverMovies({
-    page: pageNumber,
-  });
+  try {
+    const movies = await tmdbApi.discoverMovies({ page: pageNumber });
 
-  if (movies?.results) {
-    return movies?.results.map((movie) => ({
-      url: `${BASE_URL}/movies/${movie.id}`,
-      lastModified: new Date(movie.release_date),
-    }));
+    if (Array.isArray(movies?.results) && movies.results.length > 0) {
+      return movies.results.map((movie) => {
+        const parsedDate = movie.release_date
+          ? new Date(movie.release_date)
+          : null;
+        const isValidDate = parsedDate && !Number.isNaN(parsedDate.getTime());
+
+        return {
+          url: `${BASE_URL}/movies/${movie.id}`,
+          ...(isValidDate ? { lastModified: parsedDate } : {}),
+        };
+      });
+    }
+    return [{ url: `${BASE_URL}/movies` }];
+  } catch (err) {
+    console.error(err);
+    return [{ url: `${BASE_URL}/movies` }];
   }
-
-  return [{ url: `${BASE_URL}/movies` }];
 }
