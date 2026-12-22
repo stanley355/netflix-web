@@ -5,7 +5,10 @@ import { Metadata } from "next";
 import { cacheLife, cacheTag } from "next/cache";
 import { tmdbApi } from "@/lib/api";
 import { createMetadata } from "@/lib/util/seo/create-metadata";
-import { SEO_DESCRIPTION_FALLBACK, SEO_TITLE_FALLBACK } from "@/lib/constants/seo-fallback";
+import {
+  SEO_DESCRIPTION_FALLBACK,
+  SEO_TITLE_FALLBACK,
+} from "@/lib/constants/seo-fallback";
 import { env } from "@/lib/env";
 
 type PageProps = {
@@ -28,8 +31,8 @@ export async function generateMetadata({
   }
 
   return createMetadata({
-    title:  SEO_TITLE_FALLBACK,
-    description:  SEO_DESCRIPTION_FALLBACK,
+    title: SEO_TITLE_FALLBACK,
+    description: SEO_DESCRIPTION_FALLBACK,
     path: `/credits/${creditId}`,
   });
 }
