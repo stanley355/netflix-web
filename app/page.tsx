@@ -11,7 +11,7 @@ export default function Home() {
       <TrendingMovies />
       <TrendingInIndoMovies />
       <TopRatedMovies />
-      <Movies />
+      <Movies filter={{ page: 1}} />
     </main>
   );
 }
