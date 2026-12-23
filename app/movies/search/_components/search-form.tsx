@@ -16,10 +16,12 @@ const SearchResult = ({
   isDialog,
   isLoading,
   data,
+  onLinkClick
 }: {
   isDialog: boolean;
   isLoading: boolean;
   data: Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined;
+  onLinkClick?: () => void
 }) => {
   if (isLoading) {
     return (
@@ -51,6 +53,7 @@ const SearchResult = ({
             href={`/movies/${movie.id}`}
             key={movie.id}
             className="flex gap-4 hover:bg-primary hover:text-primary-foreground rounded"
+            onClick={onLinkClick}
           >
             <Image
               src={`${env.NEXT_PUBLIC_TMDB_IMAGE_URL}/original/${movie.poster_path}`}
@@ -79,11 +82,11 @@ const SearchResult = ({
 
 export const SearchForm = ({
   defaultQuery,
-  onSearchSubmit,
+  closeDialog,
   isDialog,
 }: {
   defaultQuery?: string;
-  onSearchSubmit?: () => void;
+  closeDialog?: () => void;
   isDialog: boolean;
 }) => {
   const router = useRouter();
@@ -108,7 +111,7 @@ export const SearchForm = ({
       className="flex flex-col gap-4"
       onSubmit={(e) => {
         e.preventDefault();
-        onSearchSubmit?.();
+        closeDialog?.();
         router.push(`/movies/search?q=${keyword}`);
       }}
     >
@@ -119,11 +122,7 @@ export const SearchForm = ({
       />
 
       {keyword && (
-        <SearchResult
-          isLoading={isLoading}
-          data={data}
-          isDialog={isDialog}
-        />
+        <SearchResult isLoading={isLoading} data={data} isDialog={isDialog} onLinkClick={closeDialog} />
       )}
     </form>
   );

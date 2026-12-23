@@ -35,7 +35,7 @@ export const SearchDialog = () => {
             <TbX />
           </DialogClose>
         </DialogHeader>
-        <SearchForm isDialog onSearchSubmit={() => closeRef.current?.click()} />
+        <SearchForm isDialog closeDialog={() => closeRef.current?.click()} />
       </DialogContent>
     </Dialog>
   );

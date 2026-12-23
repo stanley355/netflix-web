@@ -52,7 +52,7 @@ export const MoviesPagination = ({
 
   const onChangeClick = (isNext: boolean) => {
     // TMDB max page is 500
-    if (isNext && (currentPage >= totalPage || currentPage >= 500) ) return;
+    if (isNext && (currentPage >= totalPage || currentPage >= 500)) return;
     if (!isNext && currentPage === 1) return;
     const page = isNext ? currentPage + 1 : currentPage - 1;
     const query = buildQueryString(filter, page);
@@ -81,7 +81,9 @@ export const MoviesPagination = ({
             onChange={(e) => handleInputChange(e.target.value)}
           />
           {/* TMDB max page is 500 */}
-          <span className="text-xs">of {totalPage > 500 ? 500 : totalPage}</span>
+          <span className="text-xs">
+            of {totalPage > 500 ? 500 : totalPage}
+          </span>
         </PaginationItem>
         <PaginationItem>
           <PaginationNext onClick={() => onChangeClick(true)} />

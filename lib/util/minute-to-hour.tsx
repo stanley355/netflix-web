@@ -4,7 +4,7 @@ type HoursAndMinutes = {
 };
 export const minuteToHour = (totalMinutes: number): HoursAndMinutes => {
   if (totalMinutes <= 0) {
-    return {minutes: 0}
+    return { minutes: 0 };
   }
 
   if (totalMinutes <= 60) {
