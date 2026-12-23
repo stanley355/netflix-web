@@ -25,11 +25,18 @@ export const Preview = ({
       <div className="bg-primary/25 backdrop-blur-lg p-4 absolute bottom-0 left-0 w-full ">
         <div className="lg:max-w-[50vw] mx-auto">
           <p className="italic text-xs lg:text-sm">{movie.tagline}</p>
-          <h3 className="line-clamp-1 font-bold text-lg lg:text-xl">{movie.title}</h3>
+          <h3 className="line-clamp-1 font-bold text-lg lg:text-xl">
+            {movie.title}
+          </h3>
 
           <div className="text-xs flex items-center gap-2 lg:text-sm">
-            <span className="px-1 py-0.5 bg-accent text-accent-foreground uppercase rounded">{movie.original_language}</span>
-            <span>{runtime.hours ? `${runtime.hours} hours` + " " : ""}{`${runtime.minutes} mins`}</span>
+            <span className="px-1 py-0.5 bg-accent text-accent-foreground uppercase rounded">
+              {movie.original_language}
+            </span>
+            <span>
+              {runtime.hours ? `${runtime.hours} hours` + " " : ""}
+              {`${runtime.minutes} mins`}
+            </span>
           </div>
           <div className="flex items-center gap-2 text-xs my-1 lg:text-sm">
             <TbStar className="fill-yellow-500 stroke-yellow-500" />
