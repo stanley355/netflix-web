@@ -25,7 +25,7 @@ export const env = createEnv({
     NEXT_PUBLIC_SENTRY_DSN: process.env.NEXT_PUBLIC_SENTRY_DSN,
     SENTRY_AUTH_TOKEN: process.env.SENTRY_AUTH_TOKEN,
     NEXT_PUBLIC_GA_ID: process.env.NEXT_PUBLIC_GA_ID,
-    NEXT_PUBLIC_ADSTERRA_SMARTLINK: process.env.NEXT_PUBLIC_ADSTERRA_SMARTLINK
+    NEXT_PUBLIC_ADSTERRA_SMARTLINK: process.env.NEXT_PUBLIC_ADSTERRA_SMARTLINK,
   },
   // For Next.js >= 13.4.4, you only need to destructure client variables:
   // experimental__runtimeEnv: {
