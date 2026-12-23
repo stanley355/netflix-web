@@ -26,7 +26,7 @@ export const MovieCard = ({
         <div className="text-sm line-clamp-1 mt-40 flex items-center justify-between">
           <span className="flex items-center gap-1">
             <TbStar className="fill-yellow-500 stroke-yellow-500" />
-            {movie.vote_average}
+            {movie.vote_average.toFixed(1)}
           </span>
           <span className="flex items-center gap-1">
             <MdReviews />

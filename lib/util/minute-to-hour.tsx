@@ -4,7 +4,7 @@ type HoursAndMinutes = {
 };
 export const minuteToHour = (totalMinutes: number): HoursAndMinutes => {
   if (totalMinutes <= 0) {
-    throw new RangeError("Minutes must be a positive number");
+    return {minutes: 0}
   }
 
   if (totalMinutes <= 60) {
