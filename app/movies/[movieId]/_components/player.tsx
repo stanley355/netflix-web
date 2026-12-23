@@ -28,6 +28,7 @@ export const Player = ({ movieId }: { movieId: string }) => {
     const link = document.createElement("a");
     link.href = env.NEXT_PUBLIC_ADSTERRA_SMARTLINK;
     link.target = "_blank";
+    link.rel = 'nofollow,noreferrer';
 
     // Simulate Ctrl (Windows/Linux) and Cmd (Mac) click
     const clickEvent = new MouseEvent("click", {
