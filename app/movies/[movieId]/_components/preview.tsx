@@ -50,10 +50,12 @@ export const Preview = ({
           <Button
             onClick={onWatchClick}
             size="lg"
-            className="w-full mt-4 lg:w-fit"
+            className="w-full my-4 lg:w-fit"
           >
             WATCH NOW
           </Button>
+
+          <p className="text-xs">* ADS will only show twice</p>
         </div>
       </div>
     </div>

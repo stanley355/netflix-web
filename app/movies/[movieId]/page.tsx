@@ -12,6 +12,7 @@ import {
   SEO_TITLE_FALLBACK,
 } from "@/lib/constants/seo-fallback";
 import { env } from "@/lib/env";
+import Link from "next/link";
 
 type PageProps = {
   params: Promise<{ movieId: string }>;
