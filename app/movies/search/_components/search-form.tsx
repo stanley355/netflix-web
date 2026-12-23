@@ -5,15 +5,19 @@ import { env } from "@/lib/env";
 import { tmdbHooks } from "@/lib/hooks";
 import { Tmdb } from "@/lib/types";
 import { useQuery } from "@tanstack/react-query";
+import { cn } from "cn";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { TbStar } from "react-icons/tb";
 
 const SearchResult = ({
+  isDialog,
   isLoading,
   data,
 }: {
+  isDialog: boolean;
   isLoading: boolean;
   data: Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined;
 }) => {
@@ -33,7 +37,12 @@ const SearchResult = ({
   }
 
   return (
-    <div className="max-h-96 flex flex-col gap-4 overflow-y-scroll pr-2 ">
+    <div
+      className={cn(
+        "flex flex-col gap-4 pr-2 ",
+        isDialog && "max-h-96 overflow-y-scroll",
+      )}
+    >
       {data.results.map((movie) => {
         const releaseDate = movie.release_date.split("-");
         const releaseYear = releaseDate.length > 0 ? releaseDate[0] : "";
@@ -68,9 +77,18 @@ const SearchResult = ({
   );
 };
 
-export const SearchForm = () => {
+export const SearchForm = ({
+  defaultQuery,
+  onSearchSubmit,
+  isDialog,
+}: {
+  defaultQuery?: string;
+  onSearchSubmit?: () => void;
+  isDialog: boolean;
+}) => {
+  const router = useRouter();
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [keyword, setKeyword] = useState("");
+  const [keyword, setKeyword] = useState(defaultQuery ?? "");
   const { data, isLoading } = useQuery(
     tmdbHooks.searchMovieOptions({ query: keyword }),
   );
@@ -86,14 +104,27 @@ export const SearchForm = () => {
   };
 
   return (
-    <form className="flex flex-col gap-4">
+    <form
+      className="flex flex-col gap-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSearchSubmit?.();
+        router.push(`/movies/search?q=${keyword}`);
+      }}
+    >
       <Input
         type="text"
-        placeholder="Search movies"
+        placeholder={keyword ?? "Search movies"}
         onChange={(e) => handleInputChange(e.target.value)}
       />
 
-      {keyword && <SearchResult isLoading={isLoading} data={data} />}
+      {keyword && (
+        <SearchResult
+          isLoading={isLoading}
+          data={data}
+          isDialog={isDialog}
+        />
+      )}
     </form>
   );
 };

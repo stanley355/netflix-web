@@ -46,7 +46,7 @@ async function MovieDetailPage({ params }: PageProps) {
   if (!movieId) notFound();
 
   return (
-    <div className="flex flex-col ">
+    <div className="flex flex-col mt-16">
       <Player movieId={movieId} />
       <Credits movieId={movieId} />
       <Recommendations movieId={movieId} />
