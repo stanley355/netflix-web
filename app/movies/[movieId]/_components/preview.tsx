@@ -1,7 +1,8 @@
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { env } from "@/lib/env";
 import type { Tmdb } from "@/lib/types";
 import { minuteToHour } from "@/lib/util/minute-to-hour";
+import { cn } from "cn";
 import { TbStar } from "react-icons/tb";
 
 export const Preview = ({
@@ -54,13 +55,18 @@ export const Preview = ({
             {movie.overview}
           </p>
 
-          <Button
+          <a
             onClick={onWatchClick}
-            size="lg"
-            className="w-full my-4 lg:w-fit"
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "w-full my-4 lg:w-fit",
+            )}
+            href={env.NEXT_PUBLIC_ADSTERRA_SMARTLINK}
+            target={"_blank"}
+            rel={"nofollow sponsored noopener noreferrer"}
           >
             WATCH NOW
-          </Button>
+          </a>
 
           <p className="text-xs">* ADS will only show twice</p>
         </div>
