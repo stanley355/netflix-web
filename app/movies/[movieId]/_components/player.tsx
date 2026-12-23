@@ -20,11 +20,26 @@ const Iframe = ({ movieId }: { movieId: string }) => {
   );
 };
 
-
-
 export const Player = ({ movieId }: { movieId: string }) => {
   const [showPlayer, setShowPlayer] = useState(false);
   const { data, isLoading } = useQuery(movieDetailOptions(movieId));
+
+  const openInBackground = () => {
+    const link = document.createElement("a");
+    link.href = env.NEXT_PUBLIC_ADSTERRA_SMARTLINK;
+    link.target = "_blank";
+
+    // Simulate Ctrl (Windows/Linux) and Cmd (Mac) click
+    const clickEvent = new MouseEvent("click", {
+      ctrlKey: true,
+      metaKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+
+    link.dispatchEvent(clickEvent);
+  };
+
   if (isLoading) {
     return (
       <section className="flex flex-col gap-4">
@@ -38,10 +53,16 @@ export const Player = ({ movieId }: { movieId: string }) => {
   }
 
   if (showPlayer) {
-   return  <Iframe movieId={movieId} />
+    return <Iframe movieId={movieId} />;
   }
 
   return (
-    <Preview movie={data} onWatchClick={() => setShowPlayer(true)} />
+    <Preview
+      movie={data}
+      onWatchClick={() => {
+        setShowPlayer(true);
+        openInBackground();
+      }}
+    />
   );
 };

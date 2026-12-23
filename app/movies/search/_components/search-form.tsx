@@ -16,12 +16,12 @@ const SearchResult = ({
   isDialog,
   isLoading,
   data,
-  onLinkClick
+  onLinkClick,
 }: {
   isDialog: boolean;
   isLoading: boolean;
   data: Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined;
-  onLinkClick?: () => void
+  onLinkClick?: () => void;
 }) => {
   if (isLoading) {
     return (
@@ -122,7 +122,12 @@ export const SearchForm = ({
       />
 
       {keyword && (
-        <SearchResult isLoading={isLoading} data={data} isDialog={isDialog} onLinkClick={closeDialog} />
+        <SearchResult
+          isLoading={isLoading}
+          data={data}
+          isDialog={isDialog}
+          onLinkClick={closeDialog}
+        />
       )}
     </form>
   );
