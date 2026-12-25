@@ -93,7 +93,7 @@ export const SearchForm = ({
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [keyword, setKeyword] = useState(defaultQuery ?? "");
   const { data, isLoading } = useQuery(
-    tmdbHooks.searchMovieOptions({ query: keyword ?? ""}),
+    tmdbHooks.searchMovieOptions({ query: keyword }),
   );
 
   const handleInputChange = (value: string) => {
