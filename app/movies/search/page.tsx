@@ -1,14 +1,5 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import type { Metadata } from "next";
-import { tmdbApi } from "@/lib/api";
-import { createMetadata } from "@/lib/util/seo/create-metadata";
-import { parseReleaseYear } from "@/lib/util/parse-release-year";
-import {
-  SEO_DESCRIPTION_FALLBACK,
-  SEO_TITLE_FALLBACK,
-} from "@/lib/constants/seo-fallback";
-import { env } from "@/lib/env";
 import { SearchForm } from "./_components/search-form";
 
 type PageProps = {
