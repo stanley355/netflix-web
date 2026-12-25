@@ -93,7 +93,7 @@ export const SearchForm = ({
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [keyword, setKeyword] = useState(defaultQuery ?? "");
   const { data, isLoading } = useQuery(
-    tmdbHooks.searchMovieOptions({ query: keyword }),
+    tmdbHooks.searchMovieOptions({ query: keyword ?? defaultQuery }),
   );
 
   const handleInputChange = (value: string) => {
@@ -112,12 +112,13 @@ export const SearchForm = ({
       onSubmit={(e) => {
         e.preventDefault();
         closeDialog?.();
-        router.push(`/movies/search?q=${keyword}`);
+        router.push(`/movies/search?q=${e.target.keyword.value}`);
       }}
     >
       <Input
         type="text"
-        placeholder={keyword ?? "Search movies"}
+        name="keyword"
+        placeholder={keyword || defaultQuery || "Search movies"}
         onChange={(e) => handleInputChange(e.target.value)}
       />
 
