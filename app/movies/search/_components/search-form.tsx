@@ -21,7 +21,7 @@ const SearchResult = ({
 }: {
   isDialog: boolean;
   isLoading: boolean;
-  data: Tmdb.Pagination<Tmdb.Movie> |null | undefined;
+  data: Tmdb.Pagination<Tmdb.Movie> | null | undefined;
   onLinkClick?: () => void;
 }) => {
   if (isLoading) {
@@ -47,7 +47,9 @@ const SearchResult = ({
       )}
     >
       {data.results.map((movie) => {
-        const releaseYear = movie?.release_date ? parseReleaseYear(movie.release_date) : "";
+        const releaseYear = movie?.release_date
+          ? parseReleaseYear(movie.release_date)
+          : "";
         return (
           <Link
             href={`/movies/${movie.id}`}

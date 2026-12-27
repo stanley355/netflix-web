@@ -2,7 +2,7 @@ import Image from "next/image";
 import { env } from "@/lib/env";
 import { Tmdb } from "@/lib/types";
 
-export const Biography = ({ data }: { data: Tmdb.PersonDetail}) => {
+export const Biography = ({ data }: { data: Tmdb.PersonDetail }) => {
   return (
     <section className="flex flex-col gap-4 items-center lg:flex-row">
       <div className="size-36 border rounded-full">

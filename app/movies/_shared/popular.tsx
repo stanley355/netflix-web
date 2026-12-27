@@ -15,7 +15,7 @@ import { buttonVariants } from "@/components/ui/button";
 import Autoplay from "embla-carousel-autoplay";
 import type { Tmdb } from "@/lib/types";
 
-const Preview = ({ movie }: { movie: Tmdb.Movie}) => {
+const Preview = ({ movie }: { movie: Tmdb.Movie }) => {
   return (
     <div
       className="h-[75vh] relative "

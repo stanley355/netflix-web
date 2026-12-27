@@ -13,9 +13,12 @@ import { FilterForm } from "./filter";
 import { useRef } from "react";
 import { TmdbQuery } from "@/lib/types";
 
-
-export const FilterDialog = ({ filter }: {filter: TmdbQuery.DiscoverMovieQuery}) => {
-  const closeRef = useRef<HTMLButtonElement>(null)
+export const FilterDialog = ({
+  filter,
+}: {
+  filter: TmdbQuery.DiscoverMovieQuery;
+}) => {
+  const closeRef = useRef<HTMLButtonElement>(null);
   return (
     <Dialog>
       <DialogTrigger className={cn(buttonVariants({}))}>Filter</DialogTrigger>
@@ -38,9 +41,9 @@ export const FilterDialog = ({ filter }: {filter: TmdbQuery.DiscoverMovieQuery})
           </DialogClose>
         </DialogHeader>
         <FilterForm
-
-        filter={filter}
-          onSubmission={() => closeRef.current?.click()} />
+          filter={filter}
+          onSubmission={() => closeRef.current?.click()}
+        />
       </DialogContent>
     </Dialog>
   );

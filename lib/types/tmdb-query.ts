@@ -16,7 +16,6 @@ export enum DiscoverMovieSortBy {
 }
 
 export type DiscoverMovieQuery = {
-
   certification?: string;
   "certification.gte"?: string;
   "certification.lte"?: string;

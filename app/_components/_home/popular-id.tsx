@@ -7,7 +7,7 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import { Tmdb, TmdbQuery} from "@/lib/types";
+import { Tmdb, TmdbQuery } from "@/lib/types";
 import { MovieCard } from "../../movies/_shared/movie-card";
 
 const TrendingCarousel = ({ results }: { results: Tmdb.Movie[] }) => {

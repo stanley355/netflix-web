@@ -9,7 +9,7 @@ export const Preview = ({
   movie,
   onWatchClick,
 }: {
-  movie: Tmdb.MovieDetail ;
+  movie: Tmdb.MovieDetail;
   onWatchClick: () => void;
 }) => {
   const runtime = minuteToHour(movie.runtime ?? 0);

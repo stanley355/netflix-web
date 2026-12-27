@@ -13,7 +13,11 @@ import {
 import { TbUser } from "react-icons/tb";
 import { Tmdb } from "@/lib/types";
 
-const CreditsCarousel = ({ data }: { data: Tmdb.MovieCredits |null | undefined }) => {
+const CreditsCarousel = ({
+  data,
+}: {
+  data: Tmdb.MovieCredits | null | undefined;
+}) => {
   if (!data) {
     return <>Something went wrong</>;
   }
@@ -39,8 +43,7 @@ const CreditsCarousel = ({ data }: { data: Tmdb.MovieCredits |null | undefined }
                 />
               ) : (
                 <div className="rounded-full size-24 border">
-
-                <TbUser className="w-full h-auto text-primary-foreground" />
+                  <TbUser className="w-full h-auto text-primary-foreground" />
                 </div>
               )}
 
