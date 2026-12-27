@@ -27,7 +27,7 @@ jobs:
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/netflix-web:latest
           build-args: |
             NEXT_PUBLIC_HOST_URL=${{ secrets.NEXT_PUBLIC_HOST_URL }}
-            NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_TMDB_API_URL }}
+            NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_API_URL }}
             NEXT_PUBLIC_TMDB_IMAGE_URL=${{ secrets.NEXT_PUBLIC_TMDB_IMAGE_URL }}
             NEXT_PUBLIC_VIDY_URL=${{ secrets.NEXT_PUBLIC_VIDY_URL }}
             NEXT_PUBLIC_GA_ID=${{ secrets.NEXT_PUBLIC_GA_ID }}
