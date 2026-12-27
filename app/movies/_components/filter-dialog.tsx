@@ -11,10 +11,10 @@ import { cn } from "cn";
 import { TbX } from "react-icons/tb";
 import { FilterForm } from "./filter";
 import { useRef } from "react";
-import { Tmdb } from "@/lib/types";
+import { TmdbQuery } from "@/lib/types";
 
 
-export const FilterDialog = ({ filter }: {filter: Tmdb.DiscoverMoviesFilter}) => {
+export const FilterDialog = ({ filter }: {filter: TmdbQuery.DiscoverMovieQuery}) => {
   const closeRef = useRef<HTMLButtonElement>(null)
   return (
     <Dialog>

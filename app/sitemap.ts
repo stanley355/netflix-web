@@ -4,7 +4,8 @@ import { env } from "@/lib/env";
 import { MetadataRoute } from "next";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const movies = await tmdbApi.findPopularMovieList({page: 1});
+  const popularMovies = await tmdbApi.findPopularMovieList({page: 1});
+  const movies = popularMovies?.data;
   const lastMod = movies?.results[0].release_date ?? "";
   return [
     {

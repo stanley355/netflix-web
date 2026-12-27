@@ -7,10 +7,10 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import { Tmdb } from "@/lib/types";
+import { Tmdb, TmdbQuery} from "@/lib/types";
 import { MovieCard } from "../../movies/_shared/movie-card";
 
-const TrendingCarousel = ({ results }: { results: Tmdb.MovieResult[] }) => {
+const TrendingCarousel = ({ results }: { results: Tmdb.Movie[] }) => {
   return (
     <Carousel className="w-full max-w-screen">
       <CarouselContent className="ml-1">
@@ -34,7 +34,7 @@ const TrendingList = ({
   data,
 }: {
   isLoading: boolean;
-  data: Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined;
+  data: Tmdb.Pagination<Tmdb.Movie> | null | undefined;
 }) => {
   if (isLoading) {
     return <Skeleton className="w-full h-60 animate-pulse rounded" />;
@@ -53,14 +53,14 @@ export const TrendingInIndoMovies = () => {
       page: 1,
       language: "id",
       with_origin_country: "id",
-      sort_by: Tmdb.DiscoverMovieSortBy.PopularityDesc,
+      sort_by: TmdbQuery.DiscoverMovieSortBy.PopularityDesc,
     }),
   );
 
   return (
     <section className="p-4 flex flex-col gap-8">
       <h3 className="text-xl font-bold">Trending in Indonesia</h3>
-      <TrendingList isLoading={isLoading} data={data} />
+      <TrendingList isLoading={isLoading} data={data?.data} />
     </section>
   );
 };

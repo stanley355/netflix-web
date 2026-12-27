@@ -3,7 +3,8 @@ import { env } from "@/lib/env";
 
 const BASE_URL = env.NEXT_PUBLIC_HOST_URL;
 export async function GET() {
-  const movieSitemaps = await tmdbApi.discoverMovies();
+  const discoverMovies = await tmdbApi.discoverMovies();
+  const movieSitemaps = discoverMovies?.data;
 
   const sitemapUrls = [
     `${BASE_URL}/sitemap.xml`,

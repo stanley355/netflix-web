@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Detail } from "./_components/detail";
 import { Metadata } from "next";
-import { cacheLife, cacheTag } from "next/cache";
 import { tmdbApi } from "@/lib/api";
 import { createMetadata } from "@/lib/util/seo/create-metadata";
 import {
@@ -20,7 +19,8 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { creditId } = await params;
 
-  const credit = await tmdbApi.findPersonDetail(creditId);
+  const personDetail = await tmdbApi.findPersonDetail(creditId);
+  const credit = personDetail?.data;
   if (credit) {
     return createMetadata({
       title: `Film ${credit.name} / Pilm`,

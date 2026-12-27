@@ -4,6 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { env } from "@/lib/env";
 import { tmdbHooks } from "@/lib/hooks";
 import { Tmdb } from "@/lib/types";
+import { parseReleaseYear } from "@/lib/util/parse-release-year";
 import { useQuery } from "@tanstack/react-query";
 import { cn } from "cn";
 import Image from "next/image";
@@ -20,7 +21,7 @@ const SearchResult = ({
 }: {
   isDialog: boolean;
   isLoading: boolean;
-  data: Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined;
+  data: Tmdb.Pagination<Tmdb.Movie> |null | undefined;
   onLinkClick?: () => void;
 }) => {
   if (isLoading) {
@@ -46,8 +47,7 @@ const SearchResult = ({
       )}
     >
       {data.results.map((movie) => {
-        const releaseDate = movie.release_date.split("-");
-        const releaseYear = releaseDate.length > 0 ? releaseDate[0] : "";
+        const releaseYear = movie?.release_date ? parseReleaseYear(movie.release_date) : "";
         return (
           <Link
             href={`/movies/${movie.id}`}
@@ -125,7 +125,7 @@ export const SearchForm = ({
       {keyword && (
         <SearchResult
           isLoading={isLoading}
-          data={data}
+          data={data?.data}
           isDialog={isDialog}
           onLinkClick={closeDialog}
         />

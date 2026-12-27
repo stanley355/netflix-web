@@ -18,7 +18,8 @@ export default async function sitemap(props: {
   const pageNumber = Number(await props.id) || 1;
 
   try {
-    const movies = await tmdbApi.discoverMovies({ page: pageNumber });
+    const discoverMovies = await tmdbApi.discoverMovies({ page: pageNumber });
+    const movies = discoverMovies?.data;
 
     if (Array.isArray(movies?.results) && movies.results.length > 0) {
       return movies.results.map((movie) => {

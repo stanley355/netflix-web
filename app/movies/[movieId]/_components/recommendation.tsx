@@ -11,7 +11,7 @@ export const Recommendations = ({ movieId }: { movieId: string }) => {
   return (
     <section className="flex flex-col gap-4 p-4">
       <h3 className="text-lg font-bold">Recommendations</h3>
-      <MovieList isLoading={isLoading} data={data} />
+      <MovieList isLoading={isLoading} data={data?.data} />
     </section>
   );
 };

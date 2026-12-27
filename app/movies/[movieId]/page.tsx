@@ -22,7 +22,8 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { movieId } = await params;
 
-  const movie = await tmdbApi.findMovieDetail(movieId);
+  const movieDetail = await tmdbApi.findMovieDetail(movieId);
+  const movie = movieDetail?.data;
   if (movie) {
     const releaseYear = parseReleaseYear(movie.release_date);
     const title = `Nonton ${movie.title} ${releaseYear && `(${releaseYear})`}`;

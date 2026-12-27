@@ -15,7 +15,7 @@ import {
 import { useState } from "react";
 import { MovieCard } from "../../movies/_shared/movie-card";
 
-const TrendingCarousel = ({ results }: { results: Tmdb.MovieResult[] }) => {
+const TrendingCarousel = ({ results }: { results: Tmdb.Movie[] }) => {
   return (
     <Carousel className="w-full">
       <CarouselContent className="ml-1">
@@ -32,7 +32,7 @@ const TrendingCarousel = ({ results }: { results: Tmdb.MovieResult[] }) => {
   );
 };
 
-const TrendingList = ({isLoading, data}: {isLoading: boolean, data: Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined}) => {
+const TrendingList = ({isLoading, data}: {isLoading: boolean, data: Tmdb.Pagination<Tmdb.Movie> |null | undefined}) => {
   if (isLoading) {
     return <Skeleton className="w-full h-60 animate-pulse rounded"  />
   }
@@ -62,7 +62,7 @@ export const TrendingMovies = () => {
           <NativeSelectOption value="week">Week</NativeSelectOption>
         </NativeSelect>
       </div>
-      <TrendingList isLoading={isLoading} data={data} />
+      <TrendingList isLoading={isLoading} data={data?.data} />
     </section>
   );
 };

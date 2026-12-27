@@ -17,7 +17,7 @@ export const MovieList = ({
   data,
 }: {
   isLoading: boolean;
-  data: Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined;
+  data: Tmdb.Pagination<Tmdb.Movie> |null | undefined;
 }) => {
   if (isLoading) {
     return <Loading />;

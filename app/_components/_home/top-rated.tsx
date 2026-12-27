@@ -10,7 +10,7 @@ import {
 import { Tmdb } from "@/lib/types";
 import { MovieCard } from "../../movies/_shared/movie-card";
 
-const TopRatedCarousel = ({ results }: { results: Tmdb.MovieResult[] }) => {
+const TopRatedCarousel = ({ results }: { results: Tmdb.Movie[] }) => {
   return (
     <Carousel className="w-full max-w-screen">
       <CarouselContent className="ml-1">
@@ -34,7 +34,7 @@ const TopRatedList = ({
   data,
 }: {
   isLoading: boolean;
-  data: Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined;
+  data: Tmdb.Pagination<Tmdb.Movie> | null | undefined;
 }) => {
   if (isLoading) {
     return <Skeleton className="w-full h-60 animate-pulse rounded" />;
@@ -57,7 +57,7 @@ export const TopRatedMovies = () => {
   return (
     <section className="p-4 flex flex-col gap-8">
       <h3 className="text-xl font-bold">Top Rated</h3>
-      <TopRatedList isLoading={isLoading} data={data} />
+      <TopRatedList isLoading={isLoading} data={data?.data} />
     </section>
   );
 };

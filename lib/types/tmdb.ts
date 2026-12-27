@@ -1,4 +1,4 @@
-export type MovieListResponse<T> = {
+export type Pagination<T> = {
   page: number;
   results: T[];
   total_pages: number;
@@ -7,149 +7,133 @@ export type MovieListResponse<T> = {
 
 export type Movie = {
   adult: boolean;
-  backdrop_path: string;
+  backdrop_path: string | null;
+  genre_ids: number[];
   id: number;
-  title: string;
   original_language: string;
   original_title: string;
   overview: string;
   popularity: number;
-  poster_path: string;
-  release_date: string;
-  softcore: boolean;
+  poster_path: string | null;
+  release_date: string | null;
+  title: string;
   video: boolean;
   vote_average: number;
   vote_count: number;
 };
 
-export type MovieResult = Movie & {
-  genre_ids: number[];
-};
-
-export type MovieDetail = Movie & {
-  belongs_to_collection: {
-    id: number;
-    name: string;
-    poster_path: string;
-    backdrop_path: string;
-  };
-  budget: number;
-  genres: {
-    id: number;
-    name: string;
-  }[];
-  homepage: string;
-  imdb_id: string;
-  origin_country: string[];
-  production_companies: {
-    id: number;
-    logo_path?: string;
-    name: string;
-    origin_country: string;
-  }[];
-  production_countries: {
-    iso_3166_1: string;
-    name: string;
-  }[];
-  revenue: number;
-  runtime: number;
-  spoken_languages: {
-    english_name: string;
-    iso_639_1: string;
-    name: string;
-  }[];
-  status: string;
-  tagline: string;
-};
-
-export type MovieCastResponse = {
-  id: number;
-  cast: Cast[];
-  crew: Crew[];
-};
-
-export type Cast = {
+export type CastMember = {
   adult: boolean;
-  gender: number;
+  /** 0 = not set, 1 = female, 2 = male, 3 = non-binary (nullable in responses). */
+  gender: number | null;
   id: number;
-  known_for_department: string;
+  known_for_department: string | null;
   name: string;
   original_name: string;
   popularity: number;
-  profile_path?: string;
-  cast_id: number;
+  profile_path: string | null;
+  cast_id: number | null;
   character: string;
   credit_id: string;
-  order: number;
+  order: number | null;
 };
 
-export type Crew = {
+export type CrewMember = {
   adult: boolean;
-  gender: number;
+  /** 0 = not set, 1 = female, 2 = male, 3 = non-binary (nullable in responses). */
+  gender: number | null;
   id: number;
-  known_for_department: string;
+  known_for_department: string | null;
   name: string;
   original_name: string;
   popularity: number;
-  profile_path?: string;
+  profile_path: string | null;
   credit_id: string;
   department: string;
   job: string;
 };
 
-export enum DiscoverMovieSortBy {
-  OriginalTitleAsc = "original_title.asc",
-  OriginalTitleDesc = "original_title.desc",
-  PopularityAsc = "popularity.asc",
-  PopularityDesc = "popularity.desc",
-  RevenueAsc = "revenue.asc",
-  RevenueDesc = "revenue.desc",
-  PrimaryReleaseDateAsc = "primary_release_date.asc",
-  PrimaryReleaseDateDesc = "primary_release_date.desc",
-  TitleAsc = "title.asc",
-  TitleDesc = "title.desc",
-  VoteAverageAsc = "vote_average.asc",
-  VoteAverageDesc = "vote_average.desc",
-  VoteCountAsc = "vote_count.asc",
-  VoteCountDesc = "vote_count.desc",
-}
+export type MovieCredits = {
+  id: number;
+  cast: CastMember[];
+  crew: CrewMember[];
+};
 
-export type DiscoverMoviesFilter = {
-  page: number;
-  language?: string;
-  region?: string;
-  with_origin_country?: string;
-  sort_by?: DiscoverMovieSortBy;
-  "vote_average.gte"?: number;
-  "vote_count.gte"?: number;
-  with_genres?: string;
-  year?: number;
-  primary_release_year?: number
+export type BelongsToCollection = {
+  id: number;
+  name: string;
+  poster_path: string | null;
+  backdrop_path: string | null;
+};
+
+export type Genre = {
+  id: number;
+  name: string;
+};
+
+export type ProductionCompany = {
+  id: number;
+  logo_path: string | null;
+  name: string;
+  origin_country: string;
+};
+
+export type ProductionCountry = {
+  iso_3166_1: string;
+  name: string;
+};
+
+export type SpokenLanguage = {
+  english_name: string | null;
+  iso_639_1: string;
+  name: string;
+};
+
+export type MovieDetail = {
+  adult: boolean;
+  backdrop_path: string | null;
+  belongs_to_collection: BelongsToCollection | null;
+  budget: number;
+  genres: Genre[];
+  homepage: string | null;
+  id: number;
+  imdb_id: string | null;
+  origin_country: string[];
+  original_language: string;
+  original_title: string;
+  overview: string | null;
+  popularity: number;
+  poster_path: string | null;
+  production_companies: ProductionCompany[];
+  production_countries: ProductionCountry[];
+  release_date: string;
+  revenue: number;
+  runtime: number | null;
+  spoken_languages: SpokenLanguage[];
+  status: string;
+  tagline: string | null;
+  title: string;
+  video: boolean;
+  vote_average: number;
+  vote_count: number;
 };
 
 export type PersonDetail = {
-  adult: boolean
-  also_known_as: string[]
-  biography: string
-  birthday: string
-  // deathday: any
-  gender: number
-  // homepage: any
-  id: number
-  imdb_id: string
-  known_for_department: string
-  name: string
-  place_of_birth: string
-  popularity: number
-  profile_path: string
-  movie_credits?: {
-    cast?: PersonDetailMovieCreditsCast[]
-  }
-}
-
-export type PersonDetailMovieCreditsCast = Movie & {
-  genre_ids: number[]
-  character: string;
-  credit_id: string;
-  order: number
-}
+  adult: boolean;
+  also_known_as: string[];
+  biography: string;
+  /** Date of birth in `YYYY-MM-DD` format. */
+  birthday: string | null;
+  /** Date of death in `YYYY-MM-DD` format. */
+  deathday: string | null;
+  /** TMDB gender code (0 = not set, 1 = female, 2 = male, 3 = non-binary). */
+  gender: number;
+  homepage: string | null;
+  id: number;
+  imdb_id: string | null;
+  known_for_department: string;
+  name: string;
+  place_of_birth: string | null;
+  popularity: number;
+  profile_path: string | null;
+};
