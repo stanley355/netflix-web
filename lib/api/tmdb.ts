@@ -1,23 +1,19 @@
-"use server";
-
 import { env } from "../env";
-import qs from "node:querystring";
-import type { Tmdb } from "../types";
+import qs from "qs";
+import type { Api, Tmdb, TmdbQuery } from "../types";
 
-const API_URL = env.NEXT_PUBLIC_TMDB_API_URL;
-const API_KEY = env.TMDB_API_READ_ACCESS_TOKEN;
+const API_URL = env.NEXT_PUBLIC_API_URL + "/tmdb";
 
 export const findPopularMovieList = async (params?: {
   page: number;
   language?: string;
   region?: string;
-}): Promise<Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined> => {
+}): Promise<Api<Tmdb.Pagination<Tmdb.Movie>> | undefined> => {
   try {
     const query = qs.stringify(params);
-    const res = await fetch(API_URL + "/3/movie/popular?" + query, {
+    const res = await fetch(API_URL + "/movie/popular?" + query, {
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${API_KEY}`,
       },
     });
     return await res.json();
@@ -28,12 +24,11 @@ export const findPopularMovieList = async (params?: {
 
 export const findMovieDetail = async (
   id: string,
-): Promise<Tmdb.MovieDetail | undefined> => {
+): Promise<Api<Tmdb.MovieDetail> | undefined> => {
   try {
-    const res = await fetch(API_URL + "/3/movie/" + id, {
+    const res = await fetch(API_URL + "/movie/" + id, {
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${API_KEY}`,
       },
     });
     return await res.json();
@@ -44,12 +39,11 @@ export const findMovieDetail = async (
 
 export const findMovieCredits = async (
   movieId: string,
-): Promise<Tmdb.MovieCastResponse | undefined> => {
+): Promise<Api<Tmdb.MovieCredits> | undefined> => {
   try {
-    const res = await fetch(API_URL + "/3/movie/" + movieId + "/credits", {
+    const res = await fetch(API_URL + "/movie/" + movieId + "/credits", {
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${API_KEY}`,
       },
     });
     return await res.json();
@@ -60,12 +54,11 @@ export const findMovieCredits = async (
 
 export const findTrendingMovies = async (
   timeWindow: "day" | "week",
-): Promise<Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined> => {
+): Promise<Api<Tmdb.Pagination<Tmdb.Movie>> | undefined> => {
   try {
-    const res = await fetch(API_URL + "/3/trending/movie/" + timeWindow, {
+    const res = await fetch(API_URL + "/trending/movie/" + timeWindow, {
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${API_KEY}`,
       },
     });
     return await res.json();
@@ -75,14 +68,13 @@ export const findTrendingMovies = async (
 };
 
 export const discoverMovies = async (
-  params?: Tmdb.DiscoverMoviesFilter,
-): Promise<Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined> => {
+  params?: TmdbQuery.DiscoverMovieQuery,
+): Promise<Api<Tmdb.Pagination<Tmdb.Movie>> | undefined> => {
   try {
     const query = qs.stringify(params);
-    const res = await fetch(API_URL + "/3/discover/movie?" + query, {
+    const res = await fetch(API_URL + "/discover/movie?" + query, {
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${API_KEY}`,
       },
     });
     return await res.json();
@@ -95,13 +87,12 @@ export const findTopRatedMovies = async (params?: {
   page: number;
   language?: string;
   region?: string;
-}): Promise<Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined> => {
+}): Promise<Api<Tmdb.Pagination<Tmdb.Movie>> | undefined> => {
   try {
     const query = qs.stringify(params);
-    const res = await fetch(API_URL + "/3/movie/top_rated?" + query, {
+    const res = await fetch(API_URL + "/movie/top_rated?" + query, {
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${API_KEY}`,
       },
     });
     return await res.json();
@@ -113,15 +104,14 @@ export const findTopRatedMovies = async (params?: {
 export const findMovieRecommendations = async (
   movieId: string,
   params: { page: number; language?: string },
-): Promise<Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined> => {
+): Promise<Api<Tmdb.Pagination<Tmdb.Movie>> | undefined> => {
   try {
     const query = qs.stringify(params);
     const res = await fetch(
-      API_URL + `/3/movie/${movieId}/recommendations?` + query,
+      API_URL + `/movie/${movieId}/recommendations?` + query,
       {
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${API_KEY}`,
         },
       },
     );
@@ -136,14 +126,13 @@ export const findPersonDetail = async (
   params?: Partial<{
     append_to_response: "movie_credits";
   }>,
-): Promise<Tmdb.PersonDetail | undefined> => {
+): Promise<Api<Tmdb.PersonDetail> | undefined> => {
   const query = qs.stringify(params);
 
   try {
-    const res = await fetch(API_URL + `/3/person/${personId}?` + query, {
+    const res = await fetch(API_URL + `/person/${personId}?` + query, {
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${API_KEY}`,
       },
     });
     return await res.json();
@@ -152,14 +141,15 @@ export const findPersonDetail = async (
   }
 };
 
-export const searchMovie = async (params: {query: string}): Promise<Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined> => {
+export const searchMovie = async (params: {
+  query: string;
+}): Promise<Api<Tmdb.Pagination<Tmdb.Movie>> | undefined> => {
   const queryString = qs.stringify(params);
 
   try {
-    const res = await fetch(API_URL + `/3/search/movie?` + queryString, {
+    const res = await fetch(API_URL + `/search/movie?` + queryString, {
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${API_KEY}`,
       },
     });
     return await res.json();

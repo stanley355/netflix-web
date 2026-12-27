@@ -1,5 +1,6 @@
 import { env } from "@/lib/env";
 import { Tmdb } from "@/lib/types";
+import { parseReleaseYear } from "@/lib/util/parse-release-year";
 import Link from "next/link";
 import { MdReviews } from "react-icons/md";
 import { TbStar } from "react-icons/tb";
@@ -38,8 +39,8 @@ export const MovieCard = ({
       <div className="text-sm line-clamp-2">
         <span>{movie.title}</span>
 
-        {movie.release_date.split("-").length > 0 && (
-          <span>({movie.release_date.split("-")[0]})</span>
+        {movie?.release_date && (
+          <span>({parseReleaseYear(movie.release_date)})</span>
         )}
       </div>
     </Link>

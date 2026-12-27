@@ -10,7 +10,7 @@ import {
 import { TMDB_GENRES } from "@/lib/constants/tmdb-genres";
 import { TMDB_COUNTRIES } from "@/lib/constants/tmdb-countries";
 import { Button } from "@/components/ui/button";
-import { Tmdb } from "@/lib/types";
+import { TmdbQuery } from "@/lib/types";
 import { useRouter } from "next/navigation";
 import qs from "qs";
 
@@ -31,7 +31,7 @@ export const FilterForm = ({
   filter,
 }: {
   onSubmission: () => void;
-  filter: Partial<Tmdb.DiscoverMoviesFilter>;
+  filter: Partial<TmdbQuery.DiscoverMovieQuery>;
 }) => {
   const router = useRouter();
   const form = useForm<z.infer<typeof formSchema>>({
@@ -46,7 +46,7 @@ export const FilterForm = ({
   });
 
   function onSubmit(data: z.infer<typeof formSchema>) {
-    const filter: Tmdb.DiscoverMoviesFilter = {
+    const filter: TmdbQuery.DiscoverMovieQuery = {
       with_genres: data.genre,
       primary_release_year: +data.year,
       with_origin_country: data.country,

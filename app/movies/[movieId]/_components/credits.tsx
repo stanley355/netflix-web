@@ -5,15 +5,19 @@ import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import Image from "next/image";
 import { env } from "@/lib/env";
-import { MovieCastResponse } from "@/lib/types/tmdb";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
 import { TbUser } from "react-icons/tb";
+import { Tmdb } from "@/lib/types";
 
-const CreditsCarousel = ({ data }: { data: MovieCastResponse | undefined }) => {
+const CreditsCarousel = ({
+  data,
+}: {
+  data: Tmdb.MovieCredits | null | undefined;
+}) => {
   if (!data) {
     return <>Something went wrong</>;
   }
@@ -39,8 +43,7 @@ const CreditsCarousel = ({ data }: { data: MovieCastResponse | undefined }) => {
                 />
               ) : (
                 <div className="rounded-full size-24 border">
-
-                <TbUser className="w-full h-auto text-primary-foreground" />
+                  <TbUser className="w-full h-auto text-primary-foreground" />
                 </div>
               )}
 
@@ -65,7 +68,7 @@ export const Credits = ({ movieId }: { movieId: string }) => {
       {isLoading ? (
         <Skeleton className="w-full h-96 animate-pulse" />
       ) : (
-        <CreditsCarousel data={data} />
+        <CreditsCarousel data={data?.data} />
       )}
     </div>
   );

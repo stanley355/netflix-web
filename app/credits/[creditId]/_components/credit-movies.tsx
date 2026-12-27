@@ -4,7 +4,7 @@ import { Tmdb } from "@/lib/types";
 export const CreditMovies = ({
   castedMovies,
 }: {
-  castedMovies: Tmdb.PersonDetailMovieCreditsCast[];
+  castedMovies: Tmdb.Movie[];
 }) => {
   return (
     <section className="flex flex-col gap-4">

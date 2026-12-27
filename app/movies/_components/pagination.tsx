@@ -6,12 +6,12 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
-import { Tmdb } from "@/lib/types";
+import { Tmdb, TmdbQuery } from "@/lib/types";
 import { useRouter } from "next/navigation";
 import { useRef } from "react";
 
 const buildQueryString = (
-  filter: Tmdb.DiscoverMoviesFilter,
+  filter: TmdbQuery.DiscoverMovieQuery,
   page: number,
 ): string => {
   const params = new URLSearchParams();
@@ -33,7 +33,7 @@ export const MoviesPagination = ({
 }: {
   currentPage?: number;
   totalPage?: number;
-  filter: Tmdb.DiscoverMoviesFilter;
+  filter: TmdbQuery.DiscoverMovieQuery;
 }) => {
   const router = useRouter();
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);

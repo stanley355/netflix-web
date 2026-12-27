@@ -15,7 +15,7 @@ import {
 import { useState } from "react";
 import { MovieCard } from "../../movies/_shared/movie-card";
 
-const TrendingCarousel = ({ results }: { results: Tmdb.MovieResult[] }) => {
+const TrendingCarousel = ({ results }: { results: Tmdb.Movie[] }) => {
   return (
     <Carousel className="w-full">
       <CarouselContent className="ml-1">
@@ -24,7 +24,7 @@ const TrendingCarousel = ({ results }: { results: Tmdb.MovieResult[] }) => {
             key={movie.title}
             className="basis-1/2 pl-1 sm:basis-1/4 lg:basis-1/6 xl:basis-1/8 2xl:basis-1/10"
           >
-              <MovieCard movie={movie} index={index}/>
+            <MovieCard movie={movie} index={index} />
           </CarouselItem>
         ))}
       </CarouselContent>
@@ -32,17 +32,23 @@ const TrendingCarousel = ({ results }: { results: Tmdb.MovieResult[] }) => {
   );
 };
 
-const TrendingList = ({isLoading, data}: {isLoading: boolean, data: Tmdb.MovieListResponse<Tmdb.MovieResult> | undefined}) => {
+const TrendingList = ({
+  isLoading,
+  data,
+}: {
+  isLoading: boolean;
+  data: Tmdb.Pagination<Tmdb.Movie> | null | undefined;
+}) => {
   if (isLoading) {
-    return <Skeleton className="w-full h-60 animate-pulse rounded"  />
+    return <Skeleton className="w-full h-60 animate-pulse rounded" />;
   }
 
   if (!data) {
-    return <>Something went wrong!</>
+    return <>Something went wrong!</>;
   }
 
-  return <TrendingCarousel results={data.results} />
-}
+  return <TrendingCarousel results={data.results} />;
+};
 
 export const TrendingMovies = () => {
   const [timeWindow, setTimeWindow] = useState<"day" | "week">("day");
@@ -62,7 +68,7 @@ export const TrendingMovies = () => {
           <NativeSelectOption value="week">Week</NativeSelectOption>
         </NativeSelect>
       </div>
-      <TrendingList isLoading={isLoading} data={data} />
+      <TrendingList isLoading={isLoading} data={data?.data} />
     </section>
   );
 };

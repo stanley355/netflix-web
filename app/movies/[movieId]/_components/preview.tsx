@@ -12,7 +12,7 @@ export const Preview = ({
   movie: Tmdb.MovieDetail;
   onWatchClick: () => void;
 }) => {
-  const runtime = minuteToHour(movie.runtime);
+  const runtime = minuteToHour(movie.runtime ?? 0);
   return (
     <div
       className="h-[75vh] relative "

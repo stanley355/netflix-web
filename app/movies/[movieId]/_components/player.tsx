@@ -32,7 +32,7 @@ export const Player = ({ movieId }: { movieId: string }) => {
     );
   }
 
-  if (!data) {
+  if (!data?.data) {
     return <></>;
   }
 
@@ -42,7 +42,7 @@ export const Player = ({ movieId }: { movieId: string }) => {
 
   return (
     <Preview
-      movie={data}
+      movie={data?.data}
       onWatchClick={() => {
         setShowPlayer(true);
       }}

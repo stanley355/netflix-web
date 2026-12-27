@@ -15,7 +15,7 @@ import { buttonVariants } from "@/components/ui/button";
 import Autoplay from "embla-carousel-autoplay";
 import type { Tmdb } from "@/lib/types";
 
-const Preview = ({ movie }: { movie: Tmdb.MovieResult }) => {
+const Preview = ({ movie }: { movie: Tmdb.Movie }) => {
   return (
     <div
       className="h-[75vh] relative "
@@ -56,7 +56,7 @@ const Preview = ({ movie }: { movie: Tmdb.MovieResult }) => {
   );
 };
 
-const MovieCarousel = ({ results }: { results: Tmdb.MovieResult[] }) => {
+const MovieCarousel = ({ results }: { results: Tmdb.Movie[] }) => {
   return (
     <Carousel
       className="w-full"
@@ -86,9 +86,9 @@ export const PopularMovies = () => {
     return <Skeleton className="w-full h-80 animate-pulse" />;
   }
 
-  if (!data) {
+  if (!data?.data) {
     return <></>;
   }
 
-  return <MovieCarousel results={data?.results} />;
+  return <MovieCarousel results={data?.data.results} />;
 };
