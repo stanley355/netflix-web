@@ -41,6 +41,19 @@ export const movieCreditsOptions = (
   });
 };
 
+export const trendingOptions = (
+  timeWindow: Parameters<typeof tmdbApi.findTrending>[0],
+  options?: Hooks.ExtraQueryOptions<
+    Hooks.ApiData<typeof tmdbApi.findTrending>
+  >,
+) => {
+  return queryOptions({
+    ...options,
+    queryKey: ["tmdb-trending", timeWindow],
+    queryFn: async () => await tmdbApi.findTrending(timeWindow),
+  });
+};
+
 export const trendingMovieOptions = (
   timeWindow: Parameters<typeof tmdbApi.findTrendingMovies>[0],
   options?: Hooks.ExtraQueryOptions<
@@ -120,5 +133,18 @@ export const searchMovieOptions = (
     enabled: !!params.query,
     queryKey: ["tmdb-search-movie", params],
     queryFn: async () => await tmdbApi.searchMovie(params)
+  });
+};
+
+export const tvSeriesDetailOptions = (
+  seriesId: string,
+  options?: Hooks.ExtraQueryOptions<
+    Hooks.ApiData<typeof tmdbApi.findTvSeriesDetail>
+  >,
+) => {
+  return queryOptions({
+    ...options,
+    queryKey: ["tmdb-tv-series-detail", seriesId],
+    queryFn: async () => await tmdbApi.findTvSeriesDetail(seriesId)
   });
 };

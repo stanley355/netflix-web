@@ -15,12 +15,12 @@ import { buttonVariants } from "@/components/ui/button";
 import Autoplay from "embla-carousel-autoplay";
 import type { Tmdb } from "@/lib/types";
 
-const Preview = ({ movie }: { movie: Tmdb.Movie }) => {
+const Preview = ({ multi }: { multi: Tmdb.Multi }) => {
   return (
     <div
       className="h-[75vh] relative "
       style={{
-        backgroundImage: `url(${env.NEXT_PUBLIC_TMDB_IMAGE_URL}/original/${movie.backdrop_path})`,
+        backgroundImage: `url(${env.NEXT_PUBLIC_TMDB_IMAGE_URL}/original/${multi.backdrop_path})`,
         backgroundSize: "cover",
         backgroundPosition: "top",
         backgroundRepeat: "no-repeat",
@@ -28,21 +28,23 @@ const Preview = ({ movie }: { movie: Tmdb.Movie }) => {
     >
       <div className="bg-primary/25 backdrop-blur-lg p-4 absolute bottom-0 left-0 w-full ">
         <div className="lg:max-w-[50vw] mx-auto ">
+          {multi.media_type === "tv" && <span className="bg-background rounded p-1 text-xs italic">TV SERIES</span>}
           <h3 className="font-bold line-clamp-1 text-lg lg:text-xl">
-            {movie.title}
+            {multi.title || multi.name}
           </h3>
+
           <div className="flex items-center gap-2 text-xs my-1 lg:text-sm">
             <TbStar className="fill-yellow-500 stroke-yellow-500" />
             <span>
-              {movie.vote_average} / {movie.vote_count} reviews
+              {multi.vote_average} / {multi.vote_count} reviews
             </span>
           </div>
           <p className="text-sm line-clamp-3 lg:text-sm font-sans">
-            {movie.overview}
+            {multi.overview}
           </p>
 
           <Link
-            href={`/movies/${movie.id}`}
+            href={multi.media_type === "movie" ? `/movies/${multi.id}` : `/series/${multi.id}`}
             className={cn(
               buttonVariants({ size: "lg" }),
               "w-full mt-4 lg:w-fit",
@@ -56,7 +58,7 @@ const Preview = ({ movie }: { movie: Tmdb.Movie }) => {
   );
 };
 
-const MovieCarousel = ({ results }: { results: Tmdb.Movie[] }) => {
+const TmdbCarousel = ({ results }: { results: Tmdb.Multi[] }) => {
   return (
     <Carousel
       className="w-full"
@@ -67,9 +69,9 @@ const MovieCarousel = ({ results }: { results: Tmdb.Movie[] }) => {
       ]}
     >
       <CarouselContent>
-        {results.map((movie, index) => (
+        {results.map((multi, index) => (
           <CarouselItem key={index}>
-            <Preview movie={movie} />
+            <Preview multi={multi} />
           </CarouselItem>
         ))}
       </CarouselContent>
@@ -79,7 +81,7 @@ const MovieCarousel = ({ results }: { results: Tmdb.Movie[] }) => {
 
 export const PopularMovies = () => {
   const { data, isLoading } = useQuery(
-    tmdbHooks.popularMovieListOptions({ page: 1 }),
+    tmdbHooks.trendingOptions("day"),
   );
 
   if (isLoading) {
@@ -90,5 +92,5 @@ export const PopularMovies = () => {
     return <></>;
   }
 
-  return <MovieCarousel results={data?.data.results} />;
+  return <TmdbCarousel results={data?.data.results} />;
 };

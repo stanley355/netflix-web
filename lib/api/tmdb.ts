@@ -52,6 +52,23 @@ export const findMovieCredits = async (
   }
 };
 
+
+export const findTrending = async (
+  timeWindow: "day" | "week",
+): Promise<Api<Tmdb.Pagination<Tmdb.Multi>> | undefined> => {
+  try {
+    const res = await fetch(API_URL + "/trending/all/" + timeWindow, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    console.log(res);
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+};
+
 export const findTrendingMovies = async (
   timeWindow: "day" | "week",
 ): Promise<Api<Tmdb.Pagination<Tmdb.Movie>> | undefined> => {
@@ -148,6 +165,20 @@ export const searchMovie = async (params: {
 
   try {
     const res = await fetch(API_URL + `/search/movie?` + queryString, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+export const findTvSeriesDetail = async (seriesId: string): Promise<Api<Tmdb.TvSeriesDetail> | undefined> => {
+
+  try {
+    const res = await fetch(API_URL + `/tv/` + seriesId, {
       headers: {
         "Content-Type": "application/json",
       },
