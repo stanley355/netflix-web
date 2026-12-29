@@ -1,25 +1,9 @@
 "use client";
-import { Skeleton } from "@/components/ui/skeleton";
 import { env } from "@/lib/env";
-import { tvSeriesDetailOptions } from "@/lib/hooks/tmdb";
-import { useQuery } from "@tanstack/react-query";
+import { Tmdb } from "@/lib/types";
 import { TbStar } from "react-icons/tb";
 
-export const Preview = ({ seriesId }: { seriesId: string }) => {
-  const { data, isLoading } = useQuery(tvSeriesDetailOptions(seriesId));
-
-  if (isLoading) {
-    return (
-      <section className="flex flex-col gap-4">
-        <Skeleton className="w-full h-96 animate-pulse" />
-      </section>
-    );
-  }
-
-  if (!data?.data) {
-    return <></>;
-  }
-  const series = data?.data;
+export const Preview = ({ series }: { series: Tmdb.TvSeriesDetail }) => {
   return (
     <div
       className="h-[75vh] relative "

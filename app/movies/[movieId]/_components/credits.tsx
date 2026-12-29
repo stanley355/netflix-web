@@ -4,8 +4,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { tmdbHooks } from "@/lib/hooks";
 import { useQuery } from "@tanstack/react-query";
 
-
-
 export const Credits = ({ movieId }: { movieId: string }) => {
   const { data, isLoading } = useQuery(tmdbHooks.movieCreditsOptions(movieId));
 

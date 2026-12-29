@@ -172,9 +172,9 @@ export type TvSeriesDetail = {
   in_production: boolean;
   languages: string[];
   last_air_date: string;
-  last_episode_to_air: TvSeriesDetailEpisode | null;
+  last_episode_to_air: TvEpisode | null;
   name: string;
-  next_episode_to_air: TvSeriesDetailEpisode | null;
+  next_episode_to_air: TvEpisode | null;
   networks: TvSeriesDetailNetwork[];
   number_of_episodes: number;
   number_of_seasons: number;
@@ -211,7 +211,7 @@ export type TvSeriesDetailGenre = {
   name: string;
 };
 
-export type TvSeriesDetailEpisode = {
+export type TvEpisode = {
   id: number;
   name: string;
   overview: string;
@@ -262,3 +262,10 @@ export type TvSeriesDetailSpokenLanguage = {
   iso_639_1: string;
   name: string;
 };
+
+export type TvSeason = {
+  id: number;
+  _id: string;
+  air_date: string | null;
+  episodes: TvEpisode[];
+}

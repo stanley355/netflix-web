@@ -1,4 +1,3 @@
-
 "use client";
 import { CreditsCarousel } from "@/app/credits/[creditId]/_components/credits-carousel";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -6,7 +5,9 @@ import { tmdbHooks } from "@/lib/hooks";
 import { useQuery } from "@tanstack/react-query";
 
 export const Credits = ({ seriesId }: { seriesId: string }) => {
-  const { data, isLoading } = useQuery(tmdbHooks.tvSeriesCreditsOptions(seriesId));
+  const { data, isLoading } = useQuery(
+    tmdbHooks.tvSeriesCreditsOptions(seriesId),
+  );
 
   return (
     <div className="flex flex-col gap-4 p-4">

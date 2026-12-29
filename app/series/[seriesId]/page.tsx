@@ -13,6 +13,7 @@ import {
 } from "@/lib/constants/seo-fallback";
 import { env } from "@/lib/env";
 import { Preview } from "./_components/preview";
+import { SeriesDetail } from "./_components/series-detail";
 
 type PageProps = {
   params: Promise<{ seriesId: string }>;
@@ -49,7 +50,7 @@ async function SeriesDetailPage({ params }: PageProps) {
 
   return (
     <div className="flex flex-col mt-16">
-      <Preview seriesId={seriesId} />
+      <SeriesDetail seriesId={seriesId} />
       <Credits seriesId={seriesId} />
       {/*<Recommendations movieId={movieId} />*/}
     </div>

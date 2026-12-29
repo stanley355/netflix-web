@@ -203,3 +203,19 @@ export const findTvSeriesDetail = async (
     console.error(err);
   }
 };
+
+export const findTvSeasonDetail = async (
+  seriesId: string,
+  seasonNumber: number
+): Promise<Api<Tmdb.TvSeason> | undefined> => {
+  try {
+    const res = await fetch(API_URL + `/tv/` + seriesId + "/season/" + seasonNumber, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+};
