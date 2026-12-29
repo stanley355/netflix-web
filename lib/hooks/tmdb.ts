@@ -43,9 +43,7 @@ export const movieCreditsOptions = (
 
 export const trendingOptions = (
   timeWindow: Parameters<typeof tmdbApi.findTrending>[0],
-  options?: Hooks.ExtraQueryOptions<
-    Hooks.ApiData<typeof tmdbApi.findTrending>
-  >,
+  options?: Hooks.ExtraQueryOptions<Hooks.ApiData<typeof tmdbApi.findTrending>>,
 ) => {
   return queryOptions({
     ...options,
@@ -124,15 +122,13 @@ export const personDetailOptions = (
 
 export const searchMovieOptions = (
   params: Parameters<typeof tmdbApi.searchMovie>[0],
-  options?: Hooks.ExtraQueryOptions<
-    Hooks.ApiData<typeof tmdbApi.searchMovie>
-  >,
+  options?: Hooks.ExtraQueryOptions<Hooks.ApiData<typeof tmdbApi.searchMovie>>,
 ) => {
   return queryOptions({
     ...options,
     enabled: !!params.query,
     queryKey: ["tmdb-search-movie", params],
-    queryFn: async () => await tmdbApi.searchMovie(params)
+    queryFn: async () => await tmdbApi.searchMovie(params),
   });
 };
 
@@ -145,6 +141,6 @@ export const tvSeriesDetailOptions = (
   return queryOptions({
     ...options,
     queryKey: ["tmdb-tv-series-detail", seriesId],
-    queryFn: async () => await tmdbApi.findTvSeriesDetail(seriesId)
+    queryFn: async () => await tmdbApi.findTvSeriesDetail(seriesId),
   });
 };

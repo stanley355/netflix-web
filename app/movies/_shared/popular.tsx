@@ -28,7 +28,11 @@ const Preview = ({ multi }: { multi: Tmdb.Multi }) => {
     >
       <div className="bg-primary/25 backdrop-blur-lg p-4 absolute bottom-0 left-0 w-full ">
         <div className="lg:max-w-[50vw] mx-auto ">
-          {multi.media_type === "tv" && <span className="bg-background rounded p-1 text-xs italic">TV SERIES</span>}
+          {multi.media_type === "tv" && (
+            <span className="bg-background rounded p-1 text-xs italic">
+              TV SERIES
+            </span>
+          )}
           <h3 className="font-bold line-clamp-1 text-lg lg:text-xl">
             {multi.title || multi.name}
           </h3>
@@ -44,7 +48,11 @@ const Preview = ({ multi }: { multi: Tmdb.Multi }) => {
           </p>
 
           <Link
-            href={multi.media_type === "movie" ? `/movies/${multi.id}` : `/series/${multi.id}`}
+            href={
+              multi.media_type === "movie"
+                ? `/movies/${multi.id}`
+                : `/series/${multi.id}`
+            }
             className={cn(
               buttonVariants({ size: "lg" }),
               "w-full mt-4 lg:w-fit",
@@ -80,9 +88,7 @@ const TmdbCarousel = ({ results }: { results: Tmdb.Multi[] }) => {
 };
 
 export const PopularMovies = () => {
-  const { data, isLoading } = useQuery(
-    tmdbHooks.trendingOptions("day"),
-  );
+  const { data, isLoading } = useQuery(tmdbHooks.trendingOptions("day"));
 
   if (isLoading) {
     return <Skeleton className="w-full h-80 animate-pulse" />;

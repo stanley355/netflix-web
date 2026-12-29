@@ -1,11 +1,11 @@
-'use client'
+"use client";
 import { Skeleton } from "@/components/ui/skeleton";
 import { env } from "@/lib/env";
 import { tvSeriesDetailOptions } from "@/lib/hooks/tmdb";
 import { useQuery } from "@tanstack/react-query";
 import { TbStar } from "react-icons/tb";
 
-export const Preview = ({ seriesId }: { seriesId: string  }) => {
+export const Preview = ({ seriesId }: { seriesId: string }) => {
   const { data, isLoading } = useQuery(tvSeriesDetailOptions(seriesId));
 
   if (isLoading) {

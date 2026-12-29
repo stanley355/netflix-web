@@ -52,7 +52,6 @@ export const findMovieCredits = async (
   }
 };
 
-
 export const findTrending = async (
   timeWindow: "day" | "week",
 ): Promise<Api<Tmdb.Pagination<Tmdb.Multi>> | undefined> => {
@@ -175,8 +174,9 @@ export const searchMovie = async (params: {
   }
 };
 
-export const findTvSeriesDetail = async (seriesId: string): Promise<Api<Tmdb.TvSeriesDetail> | undefined> => {
-
+export const findTvSeriesDetail = async (
+  seriesId: string,
+): Promise<Api<Tmdb.TvSeriesDetail> | undefined> => {
   try {
     const res = await fetch(API_URL + `/tv/` + seriesId, {
       headers: {
