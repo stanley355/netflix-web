@@ -41,6 +41,19 @@ export const movieCreditsOptions = (
   });
 };
 
+export const tvSeriesCreditsOptions = (
+  seriesId: string,
+  options?: Hooks.ExtraQueryOptions<
+    Hooks.ApiData<typeof tmdbApi.findTvSeriesCredits>
+  >,
+) => {
+  return queryOptions({
+    ...options,
+    queryKey: ["tmdb-tv-series-credits", seriesId],
+    queryFn: async () => await tmdbApi.findTvSeriesCredits(seriesId),
+  });
+};
+
 export const trendingOptions = (
   timeWindow: Parameters<typeof tmdbApi.findTrending>[0],
   options?: Hooks.ExtraQueryOptions<Hooks.ApiData<typeof tmdbApi.findTrending>>,

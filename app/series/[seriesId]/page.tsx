@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-// import { Player } from "./_components/player";
-// import { Credits } from "./_components/credits";
+import { Credits } from "./_components/credits";
 // import { Recommendations } from "./_components/recommendation";
 
 import type { Metadata } from "next";
@@ -51,9 +50,8 @@ async function SeriesDetailPage({ params }: PageProps) {
   return (
     <div className="flex flex-col mt-16">
       <Preview seriesId={seriesId} />
-      {/*<Player movieId={movieId} />
-      <Credits movieId={movieId} />
-      <Recommendations movieId={movieId} />*/}
+      <Credits seriesId={seriesId} />
+      {/*<Recommendations movieId={movieId} />*/}
     </div>
   );
 }

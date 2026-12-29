@@ -39,9 +39,24 @@ export const findMovieDetail = async (
 
 export const findMovieCredits = async (
   movieId: string,
-): Promise<Api<Tmdb.MovieCredits> | undefined> => {
+): Promise<Api<Tmdb.Credits> | undefined> => {
   try {
     const res = await fetch(API_URL + "/movie/" + movieId + "/credits", {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+export const findTvSeriesCredits = async (
+  seriesId: string,
+): Promise<Api<Tmdb.Credits> | undefined> => {
+  try {
+    const res = await fetch(API_URL + "/tv/" + seriesId + "/credits", {
       headers: {
         "Content-Type": "application/json",
       },

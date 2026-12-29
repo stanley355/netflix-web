@@ -53,7 +53,7 @@ export type CrewMember = {
   job: string;
 };
 
-export type MovieCredits = {
+export type Credits = {
   id: number;
   cast: CastMember[];
   crew: CrewMember[];
