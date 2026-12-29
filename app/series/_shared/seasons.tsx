@@ -1,3 +1,4 @@
+'use client'
 import {
   NativeSelect,
   NativeSelectOption,
@@ -6,9 +7,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { tmdbHooks } from "@/lib/hooks";
 import { Api, Tmdb } from "@/lib/types";
 import { useQuery } from "@tanstack/react-query";
-import Link from "next/link";
 import { useState } from "react";
-import { EpisodeCard } from "../../_shared/episode-card";
+import { EpisodeCard } from "./episode-card";
 
 const filterAiredEpisodes = (episodes: Tmdb.TvEpisode[]) => {
   const now = new Date();
@@ -78,7 +78,7 @@ export const Seasons = ({
 }) => {
   const [currentSeason, setCurrentSeason] = useState(numberOfSeasons);
   const { data, isLoading } = useQuery(
-    tmdbHooks.tvSeasonDetailOptions(seriesId, numberOfSeasons),
+    tmdbHooks.tvSeasonDetailOptions(seriesId, currentSeason),
   );
 
   return (

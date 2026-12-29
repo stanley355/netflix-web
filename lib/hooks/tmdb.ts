@@ -173,3 +173,20 @@ export const tvSeasonDetailOptions = (
       await tmdbApi.findTvSeasonDetail(seriesId, seasonNumber),
   });
 };
+
+export const tvEpisodeDetailOptions = (
+  seriesId: string,
+  seasonNumber: number,
+  episodeNumber: number,
+  options?: Hooks.ExtraQueryOptions<
+    Hooks.ApiData<typeof tmdbApi.findTvEpisodeDetail>
+  >,
+) => {
+  return queryOptions({
+    ...options,
+    enabled: !!seriesId && !!seasonNumber && !!episodeNumber,
+    queryKey: ["tmdb-tv-episode-detail", seriesId, seasonNumber, episodeNumber],
+    queryFn: async () =>
+      await tmdbApi.findTvEpisodeDetail(seriesId, seasonNumber, episodeNumber),
+  });
+};

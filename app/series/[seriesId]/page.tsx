@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { Credits } from "./_components/credits";
+import { Credits } from "../_shared/credits";
 // import { Recommendations } from "./_components/recommendation";
 
 import type { Metadata } from "next";
@@ -12,7 +12,6 @@ import {
   SEO_TITLE_FALLBACK,
 } from "@/lib/constants/seo-fallback";
 import { env } from "@/lib/env";
-import { Preview } from "./_components/preview";
 import { SeriesDetail } from "./_components/series-detail";
 
 type PageProps = {

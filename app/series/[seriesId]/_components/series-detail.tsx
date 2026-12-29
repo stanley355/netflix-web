@@ -4,17 +4,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { tvSeriesDetailOptions } from "@/lib/hooks/tmdb";
 import { useQuery } from "@tanstack/react-query";
 import { Preview } from "./preview";
-import { Seasons } from "./seasons";
+import { Seasons } from "../../_shared/seasons";
 
 export const SeriesDetail = ({ seriesId }: { seriesId: string }) => {
   const { data, isLoading } = useQuery(tvSeriesDetailOptions(seriesId));
 
   if (isLoading) {
-    return (
-      <section className="flex flex-col gap-4">
-        <Skeleton className="w-full h-96 animate-pulse" />
-      </section>
-    );
+    return <Skeleton className="w-full h-96 animate-pulse" />;
   }
 
   if (!data?.data) {
