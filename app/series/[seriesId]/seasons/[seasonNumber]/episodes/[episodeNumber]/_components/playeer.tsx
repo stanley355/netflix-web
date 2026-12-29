@@ -46,9 +46,7 @@ export const Player = ({
   );
 
   if (isLoading) {
-    return (
-        <Skeleton className="w-full h-96 animate-pulse" />
-    );
+    return <Skeleton className="w-full h-96 animate-pulse" />;
   }
 
   if (!data?.data) {

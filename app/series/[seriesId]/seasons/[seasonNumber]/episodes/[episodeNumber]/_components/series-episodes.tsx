@@ -1,12 +1,14 @@
-'use client'
+"use client";
 
-import { Seasons } from "@/app/series/_shared/seasons"
+import { Seasons } from "@/app/series/_shared/seasons";
 import { Skeleton } from "@/components/ui/skeleton";
 import { tmdbHooks } from "@/lib/hooks";
 import { useQuery } from "@tanstack/react-query";
 
-export const SeriesEpisodes = ({seriesId}: {seriesId: string}) => {
-  const { data, isLoading } = useQuery(tmdbHooks.tvSeriesDetailOptions(seriesId));
+export const SeriesEpisodes = ({ seriesId }: { seriesId: string }) => {
+  const { data, isLoading } = useQuery(
+    tmdbHooks.tvSeriesDetailOptions(seriesId),
+  );
 
   if (isLoading) {
     return <Skeleton className="w-full h-96 animate-pulse" />;
@@ -15,5 +17,10 @@ export const SeriesEpisodes = ({seriesId}: {seriesId: string}) => {
   if (!data?.data) {
     return <></>;
   }
-  return <Seasons seriesId={seriesId} numberOfSeasons={data?.data.number_of_seasons}  />
-}
+  return (
+    <Seasons
+      seriesId={seriesId}
+      numberOfSeasons={data?.data.number_of_seasons}
+    />
+  );
+};

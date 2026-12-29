@@ -226,11 +226,17 @@ export const findTvSeasonDetail = async (
 export const findTvEpisodeDetail = async (
   seriesId: string,
   seasonNumber: number,
-  episodeNumber: number
+  episodeNumber: number,
 ): Promise<Api<Tmdb.TvEpisode> | undefined> => {
   try {
     const res = await fetch(
-      API_URL + `/tv/` + seriesId + "/season/" + seasonNumber + "/episode/" + episodeNumber,
+      API_URL +
+        `/tv/` +
+        seriesId +
+        "/season/" +
+        seasonNumber +
+        "/episode/" +
+        episodeNumber,
       {
         headers: {
           "Content-Type": "application/json",

@@ -1,4 +1,3 @@
-
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -14,14 +13,17 @@ import { Player } from "./_components/playeer";
 import { SeriesEpisodes } from "./_components/series-episodes";
 
 type PageProps = {
-  params: Promise<{ seriesId: string, seasonNumber: string, episodeNumber: string }>;
+  params: Promise<{
+    seriesId: string;
+    seasonNumber: string;
+    episodeNumber: string;
+  }>;
 };
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { seriesId, seasonNumber, episodeNumber } = await params;
-
 
   const seriesDetail = await tmdbApi.findTvSeriesDetail(seriesId);
   const series = seriesDetail?.data;
@@ -48,7 +50,11 @@ async function EpisodeDetailPage({ params }: PageProps) {
 
   return (
     <div className="flex flex-col mt-16">
-      <Player seriesId={seriesId} episodeNumber={+episodeNumber} seasonNumber={+seasonNumber} />
+      <Player
+        seriesId={seriesId}
+        episodeNumber={+episodeNumber}
+        seasonNumber={+seasonNumber}
+      />
       <SeriesEpisodes seriesId={seriesId} />
       <Credits seriesId={seriesId} />
     </div>
