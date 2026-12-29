@@ -268,4 +268,4 @@ export type TvSeason = {
   _id: string;
   air_date: string | null;
   episodes: TvEpisode[];
-}
+};
