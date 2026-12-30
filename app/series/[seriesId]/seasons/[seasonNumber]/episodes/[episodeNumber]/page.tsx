@@ -55,7 +55,7 @@ async function EpisodeDetailPage({ params }: PageProps) {
         episodeNumber={+episodeNumber}
         seasonNumber={+seasonNumber}
       />
-      <SeriesEpisodes seriesId={seriesId} />
+      <SeriesEpisodes seriesId={seriesId} activeSeason={+seasonNumber} />
       <Credits seriesId={seriesId} />
     </div>
   );

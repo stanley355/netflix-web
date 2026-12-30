@@ -78,6 +78,19 @@ export const trendingMovieOptions = (
   });
 };
 
+export const trendingTvOptions = (
+  timeWindow: Parameters<typeof tmdbApi.findTrendingTv>[0],
+  options?: Hooks.ExtraQueryOptions<
+    Hooks.ApiData<typeof tmdbApi.findTrendingTv>
+  >,
+) => {
+  return queryOptions({
+    ...options,
+    queryKey: ["tmdb-trending-tv", timeWindow],
+    queryFn: async () => await tmdbApi.findTrendingTv(timeWindow),
+  });
+};
+
 export const discoverMoviesOptions = (
   params: Parameters<typeof tmdbApi.discoverMovies>[0],
   options?: Hooks.ExtraQueryOptions<

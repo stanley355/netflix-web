@@ -25,13 +25,15 @@ const filterAiredEpisodes = (episodes: Tmdb.TvEpisode[]) => {
 const SeasonsToggle = ({
   numberOfSeasons,
   onSeasonChange,
+  activeSeason
 }: {
   numberOfSeasons: number;
   onSeasonChange: (seasonNumber: number) => void;
+  activeSeason?: number
 }) => {
   return (
     <NativeSelect
-      defaultValue={numberOfSeasons}
+      defaultValue={activeSeason ?? numberOfSeasons}
       onChange={(e) => onSeasonChange(+e.target.value)}
     >
       {Array.from({ length: numberOfSeasons }).map((_, index) => (
@@ -72,11 +74,13 @@ const SeasonEpisodes = ({
 export const Seasons = ({
   seriesId,
   numberOfSeasons,
+  activeSeason
 }: {
   seriesId: string;
   numberOfSeasons: number;
+  activeSeason?: number
 }) => {
-  const [currentSeason, setCurrentSeason] = useState(numberOfSeasons);
+  const [currentSeason, setCurrentSeason] = useState(activeSeason ?? numberOfSeasons);
   const { data, isLoading } = useQuery(
     tmdbHooks.tvSeasonDetailOptions(seriesId, currentSeason),
   );
@@ -86,6 +90,7 @@ export const Seasons = ({
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-bold">Episodes</h3>
         <SeasonsToggle
+        activeSeason={activeSeason}
           numberOfSeasons={numberOfSeasons}
           onSeasonChange={setCurrentSeason}
         />

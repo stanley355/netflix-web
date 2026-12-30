@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { tmdbHooks } from "@/lib/hooks";
 import { useQuery } from "@tanstack/react-query";
 
-export const SeriesEpisodes = ({ seriesId }: { seriesId: string }) => {
+export const SeriesEpisodes = ({ seriesId, activeSeason }: { seriesId: string, activeSeason: number }) => {
   const { data, isLoading } = useQuery(
     tmdbHooks.tvSeriesDetailOptions(seriesId),
   );
@@ -20,6 +20,7 @@ export const SeriesEpisodes = ({ seriesId }: { seriesId: string }) => {
   return (
     <Seasons
       seriesId={seriesId}
+      activeSeason={activeSeason}
       numberOfSeasons={data?.data.number_of_seasons}
     />
   );

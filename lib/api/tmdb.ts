@@ -5,7 +5,7 @@ import type { Api, Tmdb, TmdbQuery } from "../types";
 const API_URL = env.NEXT_PUBLIC_API_URL + "/tmdb";
 
 export const findPopularMovieList = async (params?: {
-  page: number;
+  page?: number;
   language?: string;
   region?: string;
 }): Promise<Api<Tmdb.Pagination<Tmdb.Movie>> | undefined> => {
@@ -88,6 +88,21 @@ export const findTrendingMovies = async (
 ): Promise<Api<Tmdb.Pagination<Tmdb.Movie>> | undefined> => {
   try {
     const res = await fetch(API_URL + "/trending/movie/" + timeWindow, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+export const findTrendingTv = async (
+  timeWindow: "day" | "week",
+): Promise<Api<Tmdb.Pagination<Tmdb.TvSeries>> | undefined> => {
+  try {
+    const res = await fetch(API_URL + "/trending/tv/" + timeWindow, {
       headers: {
         "Content-Type": "application/json",
       },

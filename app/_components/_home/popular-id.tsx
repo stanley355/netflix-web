@@ -59,7 +59,7 @@ export const TrendingInIndoMovies = () => {
 
   return (
     <section className="p-4 flex flex-col gap-8">
-      <h3 className="text-xl font-bold">Trending in Indonesia</h3>
+      <h3 className="text-xl font-bold">Popular Indonesian Movies</h3>
       <TrendingList isLoading={isLoading} data={data?.data} />
     </section>
   );
