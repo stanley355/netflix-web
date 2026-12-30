@@ -6,11 +6,7 @@ import { FilterDialog } from "../_components/filter-dialog";
 import { MoviesPagination } from "../_components/pagination";
 import { MovieList } from "./movie-list";
 
-export const Movies = ({
-  filter,
-}: {
-  filter: TmdbQuery.DiscoverMovieQuery;
-}) => {
+export const Movies = ({ filter }: { filter: TmdbQuery.DiscoverQuery }) => {
   const { data, isLoading } = useQuery(tmdbHooks.discoverMoviesOptions(filter));
 
   return (

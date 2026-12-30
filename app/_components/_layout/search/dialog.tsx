@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { cn } from "cn";
 import { TbSearch, TbX } from "react-icons/tb";
-import { SearchForm } from "../../../movies/search/_components/search-form";
+import { SearchForm } from "../../../search/_components/search-form";
 import { useRef } from "react";
 
 export const SearchDialog = () => {

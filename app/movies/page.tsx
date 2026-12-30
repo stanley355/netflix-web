@@ -1,7 +1,7 @@
 import { TmdbQuery } from "@/lib/types";
 import { Movies } from "./_shared/movies";
 import { Suspense } from "react";
-import { PopularMovies } from "./_shared/popular";
+import { PopularMovies } from "./_components/popular";
 import type { Metadata } from "next";
 import { createMetadata } from "@/lib/util/seo/create-metadata";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = createMetadata({
 });
 
 type PageProps = {
-  searchParams: Promise<TmdbQuery.DiscoverMovieQuery>;
+  searchParams: Promise<TmdbQuery.DiscoverQuery>;
 };
 
 async function MoviesPage({ searchParams }: PageProps) {

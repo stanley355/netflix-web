@@ -41,6 +41,30 @@ export const movieCreditsOptions = (
   });
 };
 
+export const tvSeriesCreditsOptions = (
+  seriesId: string,
+  options?: Hooks.ExtraQueryOptions<
+    Hooks.ApiData<typeof tmdbApi.findTvSeriesCredits>
+  >,
+) => {
+  return queryOptions({
+    ...options,
+    queryKey: ["tmdb-tv-series-credits", seriesId],
+    queryFn: async () => await tmdbApi.findTvSeriesCredits(seriesId),
+  });
+};
+
+export const trendingOptions = (
+  timeWindow: Parameters<typeof tmdbApi.findTrending>[0],
+  options?: Hooks.ExtraQueryOptions<Hooks.ApiData<typeof tmdbApi.findTrending>>,
+) => {
+  return queryOptions({
+    ...options,
+    queryKey: ["tmdb-trending", timeWindow],
+    queryFn: async () => await tmdbApi.findTrending(timeWindow),
+  });
+};
+
 export const trendingMovieOptions = (
   timeWindow: Parameters<typeof tmdbApi.findTrendingMovies>[0],
   options?: Hooks.ExtraQueryOptions<
@@ -54,6 +78,19 @@ export const trendingMovieOptions = (
   });
 };
 
+export const trendingTvOptions = (
+  timeWindow: Parameters<typeof tmdbApi.findTrendingTv>[0],
+  options?: Hooks.ExtraQueryOptions<
+    Hooks.ApiData<typeof tmdbApi.findTrendingTv>
+  >,
+) => {
+  return queryOptions({
+    ...options,
+    queryKey: ["tmdb-trending-tv", timeWindow],
+    queryFn: async () => await tmdbApi.findTrendingTv(timeWindow),
+  });
+};
+
 export const discoverMoviesOptions = (
   params: Parameters<typeof tmdbApi.discoverMovies>[0],
   options?: Hooks.ExtraQueryOptions<
@@ -64,6 +101,19 @@ export const discoverMoviesOptions = (
     ...options,
     queryKey: ["tmdb-discover-movies", params],
     queryFn: async () => await tmdbApi.discoverMovies(params),
+  });
+};
+
+export const discoverSeriesOptions = (
+  params: Parameters<typeof tmdbApi.discoverSeries>[0],
+  options?: Hooks.ExtraQueryOptions<
+    Hooks.ApiData<typeof tmdbApi.discoverSeries>
+  >,
+) => {
+  return queryOptions({
+    ...options,
+    queryKey: ["tmdb-discover-series", params],
+    queryFn: async () => await tmdbApi.discoverSeries(params),
   });
 };
 
@@ -111,14 +161,70 @@ export const personDetailOptions = (
 
 export const searchMovieOptions = (
   params: Parameters<typeof tmdbApi.searchMovie>[0],
-  options?: Hooks.ExtraQueryOptions<
-    Hooks.ApiData<typeof tmdbApi.searchMovie>
-  >,
+  options?: Hooks.ExtraQueryOptions<Hooks.ApiData<typeof tmdbApi.searchMovie>>,
 ) => {
   return queryOptions({
     ...options,
     enabled: !!params.query,
     queryKey: ["tmdb-search-movie", params],
-    queryFn: async () => await tmdbApi.searchMovie(params)
+    queryFn: async () => await tmdbApi.searchMovie(params),
+  });
+};
+
+export const searchMultiOptions = (
+  params: Parameters<typeof tmdbApi.searchMulti>[0],
+  options?: Hooks.ExtraQueryOptions<Hooks.ApiData<typeof tmdbApi.searchMulti>>,
+) => {
+  return queryOptions({
+    ...options,
+    enabled: !!params.query,
+    queryKey: ["tmdb-search-multi", params],
+    queryFn: async () => await tmdbApi.searchMulti(params),
+  });
+};
+
+export const tvSeriesDetailOptions = (
+  seriesId: string,
+  options?: Hooks.ExtraQueryOptions<
+    Hooks.ApiData<typeof tmdbApi.findTvSeriesDetail>
+  >,
+) => {
+  return queryOptions({
+    ...options,
+    queryKey: ["tmdb-tv-series-detail", seriesId],
+    queryFn: async () => await tmdbApi.findTvSeriesDetail(seriesId),
+  });
+};
+
+export const tvSeasonDetailOptions = (
+  seriesId: string,
+  seasonNumber: number,
+  options?: Hooks.ExtraQueryOptions<
+    Hooks.ApiData<typeof tmdbApi.findTvSeasonDetail>
+  >,
+) => {
+  return queryOptions({
+    ...options,
+    enabled: !!seriesId && !!seasonNumber,
+    queryKey: ["tmdb-tv-season-detail", seriesId, seasonNumber],
+    queryFn: async () =>
+      await tmdbApi.findTvSeasonDetail(seriesId, seasonNumber),
+  });
+};
+
+export const tvEpisodeDetailOptions = (
+  seriesId: string,
+  seasonNumber: number,
+  episodeNumber: number,
+  options?: Hooks.ExtraQueryOptions<
+    Hooks.ApiData<typeof tmdbApi.findTvEpisodeDetail>
+  >,
+) => {
+  return queryOptions({
+    ...options,
+    enabled: !!seriesId && !!seasonNumber && !!episodeNumber,
+    queryKey: ["tmdb-tv-episode-detail", seriesId, seasonNumber, episodeNumber],
+    queryFn: async () =>
+      await tmdbApi.findTvEpisodeDetail(seriesId, seasonNumber, episodeNumber),
   });
 };

@@ -5,7 +5,7 @@ import type { Api, Tmdb, TmdbQuery } from "../types";
 const API_URL = env.NEXT_PUBLIC_API_URL + "/tmdb";
 
 export const findPopularMovieList = async (params?: {
-  page: number;
+  page?: number;
   language?: string;
   region?: string;
 }): Promise<Api<Tmdb.Pagination<Tmdb.Movie>> | undefined> => {
@@ -39,13 +39,44 @@ export const findMovieDetail = async (
 
 export const findMovieCredits = async (
   movieId: string,
-): Promise<Api<Tmdb.MovieCredits> | undefined> => {
+): Promise<Api<Tmdb.Credits> | undefined> => {
   try {
     const res = await fetch(API_URL + "/movie/" + movieId + "/credits", {
       headers: {
         "Content-Type": "application/json",
       },
     });
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+export const findTvSeriesCredits = async (
+  seriesId: string,
+): Promise<Api<Tmdb.Credits> | undefined> => {
+  try {
+    const res = await fetch(API_URL + "/tv/" + seriesId + "/credits", {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+export const findTrending = async (
+  timeWindow: "day" | "week",
+): Promise<Api<Tmdb.Pagination<Tmdb.Multi>> | undefined> => {
+  try {
+    const res = await fetch(API_URL + "/trending/all/" + timeWindow, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    console.log(res);
     return await res.json();
   } catch (err) {
     console.error(err);
@@ -67,12 +98,43 @@ export const findTrendingMovies = async (
   }
 };
 
+export const findTrendingTv = async (
+  timeWindow: "day" | "week",
+): Promise<Api<Tmdb.Pagination<Tmdb.TvSeries>> | undefined> => {
+  try {
+    const res = await fetch(API_URL + "/trending/tv/" + timeWindow, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+};
+
 export const discoverMovies = async (
-  params?: TmdbQuery.DiscoverMovieQuery,
+  params?: TmdbQuery.DiscoverQuery,
 ): Promise<Api<Tmdb.Pagination<Tmdb.Movie>> | undefined> => {
   try {
     const query = qs.stringify(params);
     const res = await fetch(API_URL + "/discover/movie?" + query, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+export const discoverSeries = async (
+  params?: TmdbQuery.DiscoverQuery,
+): Promise<Api<Tmdb.Pagination<Tmdb.TvSeries>> | undefined> => {
+  try {
+    const query = qs.stringify(params);
+    const res = await fetch(API_URL + "/discover/tv?" + query, {
       headers: {
         "Content-Type": "application/json",
       },
@@ -152,6 +214,84 @@ export const searchMovie = async (params: {
         "Content-Type": "application/json",
       },
     });
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+export const searchMulti = async (params: {
+  query: string;
+  page?: number;
+}): Promise<Api<Tmdb.Pagination<Tmdb.Multi>> | undefined> => {
+  const queryString = qs.stringify(params);
+
+  try {
+    const res = await fetch(API_URL + `/search/multi?` + queryString, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+export const findTvSeriesDetail = async (
+  seriesId: string,
+): Promise<Api<Tmdb.TvSeriesDetail> | undefined> => {
+  try {
+    const res = await fetch(API_URL + `/tv/` + seriesId, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+export const findTvSeasonDetail = async (
+  seriesId: string,
+  seasonNumber: number,
+): Promise<Api<Tmdb.TvSeason> | undefined> => {
+  try {
+    const res = await fetch(
+      API_URL + `/tv/` + seriesId + "/season/" + seasonNumber,
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      },
+    );
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+export const findTvEpisodeDetail = async (
+  seriesId: string,
+  seasonNumber: number,
+  episodeNumber: number,
+): Promise<Api<Tmdb.TvEpisode> | undefined> => {
+  try {
+    const res = await fetch(
+      API_URL +
+        `/tv/` +
+        seriesId +
+        "/season/" +
+        seasonNumber +
+        "/episode/" +
+        episodeNumber,
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      },
+    );
     return await res.json();
   } catch (err) {
     console.error(err);

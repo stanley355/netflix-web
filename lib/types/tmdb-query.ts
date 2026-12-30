@@ -1,4 +1,4 @@
-export enum DiscoverMovieSortBy {
+export enum DiscoverSortBy {
   OriginalTitleAsc = "original_title.asc",
   OriginalTitleDesc = "original_title.desc",
   PopularityAsc = "popularity.asc",
@@ -15,7 +15,7 @@ export enum DiscoverMovieSortBy {
   VoteCountDesc = "vote_count.desc",
 }
 
-export type DiscoverMovieQuery = {
+export type DiscoverQuery = {
   certification?: string;
   "certification.gte"?: string;
   "certification.lte"?: string;
@@ -30,7 +30,7 @@ export type DiscoverMovieQuery = {
   region?: string;
   "release_date.gte"?: string;
   "release_date.lte"?: string;
-  sort_by?: DiscoverMovieSortBy;
+  sort_by?: DiscoverSortBy;
   "vote_average.gte"?: number;
   "vote_average.lte"?: number;
   "vote_count.gte"?: number;
