@@ -222,7 +222,7 @@ export const searchMovie = async (params: {
 
 export const searchMulti = async (params: {
   query: string;
-  page?: number
+  page?: number;
 }): Promise<Api<Tmdb.Pagination<Tmdb.Multi>> | undefined> => {
   const queryString = qs.stringify(params);
 

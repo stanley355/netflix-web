@@ -1,19 +1,19 @@
-import { tmdbApi } from "@/lib/api";
 import { env } from "@/lib/env";
 
+export const dynamic = "force-dynamic";
 const BASE_URL = env.NEXT_PUBLIC_HOST_URL;
 export async function GET() {
-  const discoverMovies = await tmdbApi.discoverMovies();
-  const movieSitemaps = discoverMovies?.data;
-
   const sitemapUrls = [
     `${BASE_URL}/sitemap.xml`,
-    ...Array.from({ length: movieSitemaps?.total_pages ?? 1 }).map(
+    ...Array.from({ length: 500 }).map(
       (_, index) => `${BASE_URL}/movies/sitemap/${index + 1}.xml`,
+    ),
+    ...Array.from({ length: 500 }).map(
+      (_, index) => `${BASE_URL}/series/sitemap/${index + 1}.xml`,
     ),
   ];
 
-  const lastMod = new Date(movieSitemaps?.results[0].release_date ?? "");
+  const lastMod = new Date();
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://sitemaps.org">
   ${sitemapUrls
