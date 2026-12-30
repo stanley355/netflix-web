@@ -7,7 +7,7 @@ import { PopularSeries } from "./_components/popular";
 import { Series } from "./_shared/series";
 
 export const metadata: Metadata = createMetadata({
-  title: "TV Sereis / Pilm",
+  title: "TV Series / Pilm",
   description:
     "Nonton serial TV online dalam HD. Temukan serial terbaru, drama yang lagi tren, dan serial seru dari setiap genre.",
   path: "/movies",
