@@ -53,7 +53,7 @@ export const TrendingInIndoMovies = () => {
       page: 1,
       language: "id",
       with_origin_country: "id",
-      sort_by: TmdbQuery.DiscoverMovieSortBy.PopularityDesc,
+      sort_by: TmdbQuery.DiscoverSortBy.PopularityDesc,
     }),
   );
 

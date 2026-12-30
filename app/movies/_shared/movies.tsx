@@ -9,7 +9,7 @@ import { MovieList } from "./movie-list";
 export const Movies = ({
   filter,
 }: {
-  filter: TmdbQuery.DiscoverMovieQuery;
+  filter: TmdbQuery.DiscoverQuery;
 }) => {
   const { data, isLoading } = useQuery(tmdbHooks.discoverMoviesOptions(filter));
 

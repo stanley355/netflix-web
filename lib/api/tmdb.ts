@@ -114,7 +114,7 @@ export const findTrendingTv = async (
 };
 
 export const discoverMovies = async (
-  params?: TmdbQuery.DiscoverMovieQuery,
+  params?: TmdbQuery.DiscoverQuery,
 ): Promise<Api<Tmdb.Pagination<Tmdb.Movie>> | undefined> => {
   try {
     const query = qs.stringify(params);

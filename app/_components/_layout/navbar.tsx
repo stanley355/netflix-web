@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SearchDialog } from "./search/dialog";
+import { TbDeviceTv, TbMovie } from "react-icons/tb";
 
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -42,7 +43,25 @@ export const Navbar = () => {
           />
         </Link>
 
-        <SearchDialog />
+        <div className="flex items-center gap-4">
+
+          <Link
+            href="/movies"
+            className={cn(buttonVariants({ variant: "link", size: "lg" }), "rounded")}
+          >
+            <TbMovie />
+            Movies
+          </Link>
+          <Link
+            href="/series"
+            className={cn(buttonVariants({ variant: "link", size: "lg" }), "rounded")}
+          >
+            <TbDeviceTv />
+            Series
+          </Link>
+
+          <SearchDialog />
+        </div>
       </div>
     </nav>
   );
