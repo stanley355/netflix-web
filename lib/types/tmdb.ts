@@ -176,7 +176,7 @@ export type TvSeries = {
   vote_average: number;
   vote_count: number;
   origin_country: string[];
-}
+};
 
 export type TvSeriesDetail = {
   adult: boolean;

@@ -42,7 +42,9 @@ export const EpisodeCard = ({
       </div>
 
       <p className="text-sm line-clamp-2">{episode.name}</p>
-      <p className="text-xs line-clamp-2 text-muted-foreground">{episode.overview}</p>
+      <p className="text-xs line-clamp-2 text-muted-foreground">
+        {episode.overview}
+      </p>
     </Link>
   );
 };
