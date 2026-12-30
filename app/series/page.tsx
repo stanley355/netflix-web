@@ -1,10 +1,10 @@
-
 import { TmdbQuery } from "@/lib/types";
 // import { Movies } from "./_shared/movies";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { createMetadata } from "@/lib/util/seo/create-metadata";
 import { PopularSeries } from "./_components/popular";
+import { Series } from "./_shared/series";
 
 export const metadata: Metadata = createMetadata({
   title: "TV Sereis / Pilm",
@@ -17,11 +17,12 @@ type PageProps = {
   searchParams: Promise<TmdbQuery.DiscoverQuery>;
 };
 
-async function MoviesPage({ searchParams }: PageProps) {
+async function SeriesPage({ searchParams }: PageProps) {
   const params = await searchParams;
   return (
     <main className="flex flex-col gap-16">
       <PopularSeries />
+      <Series filter={params} />
     </main>
   );
 }
@@ -29,7 +30,7 @@ async function MoviesPage({ searchParams }: PageProps) {
 export default async function Page({ searchParams }: PageProps) {
   return (
     <Suspense fallback={<></>}>
-      <MoviesPage searchParams={searchParams} />
+      <SeriesPage searchParams={searchParams} />
     </Suspense>
   );
 }

@@ -31,7 +31,7 @@ export const FilterForm = ({
   filter,
 }: {
   onSubmission: () => void;
-  filter: Partial<TmdbQuery.DiscoverMovieQuery>;
+  filter: Partial<TmdbQuery.DiscoverQuery>;
 }) => {
   const router = useRouter();
   const form = useForm<z.infer<typeof formSchema>>({
@@ -46,7 +46,7 @@ export const FilterForm = ({
   });
 
   function onSubmit(data: z.infer<typeof formSchema>) {
-    const filter: TmdbQuery.DiscoverMovieQuery = {
+    const filter: TmdbQuery.DiscoverQuery= {
       with_genres: data.genre,
       primary_release_year: +data.year,
       with_origin_country: data.country,

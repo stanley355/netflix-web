@@ -1,4 +1,3 @@
-
 "use client";
 import { Skeleton } from "@/components/ui/skeleton";
 import { env } from "@/lib/env";
@@ -16,7 +15,7 @@ import { buttonVariants } from "@/components/ui/button";
 import Autoplay from "embla-carousel-autoplay";
 import type { Tmdb } from "@/lib/types";
 
-const Preview = ({ series }: { series: Tmdb.TvSeries}) => {
+const Preview = ({ series }: { series: Tmdb.TvSeries }) => {
   return (
     <div
       className="h-[75vh] relative "

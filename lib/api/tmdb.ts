@@ -129,6 +129,22 @@ export const discoverMovies = async (
   }
 };
 
+export const discoverSeries = async (
+  params?: TmdbQuery.DiscoverQuery,
+): Promise<Api<Tmdb.Pagination<Tmdb.TvSeries>> | undefined> => {
+  try {
+    const query = qs.stringify(params);
+    const res = await fetch(API_URL + "/discover/tv?" + query, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+};
+
 export const findTopRatedMovies = async (params?: {
   page: number;
   language?: string;

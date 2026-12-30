@@ -104,6 +104,19 @@ export const discoverMoviesOptions = (
   });
 };
 
+export const discoverSeriesOptions = (
+  params: Parameters<typeof tmdbApi.discoverSeries>[0],
+  options?: Hooks.ExtraQueryOptions<
+    Hooks.ApiData<typeof tmdbApi.discoverSeries>
+  >,
+) => {
+  return queryOptions({
+    ...options,
+    queryKey: ["tmdb-discover-series", params],
+    queryFn: async () => await tmdbApi.discoverSeries(params),
+  });
+};
+
 export const topRatedMoviesOptions = (
   params: Parameters<typeof tmdbApi.findTopRatedMovies>[0],
   options?: Hooks.ExtraQueryOptions<

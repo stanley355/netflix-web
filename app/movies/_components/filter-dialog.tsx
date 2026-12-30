@@ -16,7 +16,7 @@ import { TmdbQuery } from "@/lib/types";
 export const FilterDialog = ({
   filter,
 }: {
-  filter: TmdbQuery.DiscoverMovieQuery;
+  filter: TmdbQuery.DiscoverQuery;
 }) => {
   const closeRef = useRef<HTMLButtonElement>(null);
   return (

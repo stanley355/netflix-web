@@ -25,14 +25,16 @@ export const Navbar = () => {
       className={cn(
         "fixed top-0 left-0 w-full z-10 p-2",
         "transition-[background-color] duration-300 ease-in-out",
-        scrolled &&
-          "bg-background/25 backdrop-blur-xl ",
+        scrolled && "bg-background/25 backdrop-blur-xl ",
       )}
     >
       <div className="container mx-auto flex items-center justify-between">
         <Link
           href="/"
-          className={cn(buttonVariants({ variant: "link", size: "lg" }), "size-fit")}
+          className={cn(
+            buttonVariants({ variant: "link", size: "lg" }),
+            "size-fit",
+          )}
         >
           <Image
             src="/images/logo.png"
@@ -44,17 +46,22 @@ export const Navbar = () => {
         </Link>
 
         <div className="flex items-center gap-4">
-
           <Link
             href="/movies"
-            className={cn(buttonVariants({ variant: "link", size: "lg" }), "rounded")}
+            className={cn(
+              buttonVariants({ variant: "link", size: "lg" }),
+              "rounded",
+            )}
           >
             <TbMovie />
             Movies
           </Link>
           <Link
             href="/series"
-            className={cn(buttonVariants({ variant: "link", size: "lg" }), "rounded")}
+            className={cn(
+              buttonVariants({ variant: "link", size: "lg" }),
+              "rounded",
+            )}
           >
             <TbDeviceTv />
             Series
