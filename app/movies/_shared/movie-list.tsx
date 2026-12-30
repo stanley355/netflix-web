@@ -31,7 +31,10 @@ export const MovieList = ({
   }
 
   return (
-    <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-5 gap-y-4">
+    <div
+      id="series"
+      className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-5 gap-y-4"
+    >
       {data.results.map((movie, index) => (
         <MovieCard key={movie.id} movie={movie} index={index} />
       ))}

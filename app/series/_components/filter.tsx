@@ -53,7 +53,7 @@ export const FilterForm = ({
       page: 1,
     };
     const searchParams = qs.stringify(filter, { addQueryPrefix: true });
-    router.push("/movies" + searchParams + "#movies");
+    router.push("/series" + searchParams + "#series");
     onSubmission();
   }
 
