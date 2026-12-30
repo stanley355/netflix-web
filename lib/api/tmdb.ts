@@ -220,6 +220,23 @@ export const searchMovie = async (params: {
   }
 };
 
+export const searchMulti = async (params: {
+  query: string;
+}): Promise<Api<Tmdb.Pagination<Tmdb.Multi>> | undefined> => {
+  const queryString = qs.stringify(params);
+
+  try {
+    const res = await fetch(API_URL + `/search/multi?` + queryString, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+  }
+};
+
 export const findTvSeriesDetail = async (
   seriesId: string,
 ): Promise<Api<Tmdb.TvSeriesDetail> | undefined> => {

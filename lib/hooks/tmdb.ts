@@ -171,6 +171,18 @@ export const searchMovieOptions = (
   });
 };
 
+export const searchMultiOptions = (
+  params: Parameters<typeof tmdbApi.searchMulti>[0],
+  options?: Hooks.ExtraQueryOptions<Hooks.ApiData<typeof tmdbApi.searchMulti>>,
+) => {
+  return queryOptions({
+    ...options,
+    enabled: !!params.query,
+    queryKey: ["tmdb-search-multi", params],
+    queryFn: async () => await tmdbApi.searchMulti(params),
+  });
+};
+
 export const tvSeriesDetailOptions = (
   seriesId: string,
   options?: Hooks.ExtraQueryOptions<

@@ -6,7 +6,7 @@ type PageProps = {
   searchParams: Promise<{ q: string }>;
 };
 
-async function MovieSearchPage({ searchParams }: PageProps) {
+async function SearchPage({ searchParams }: PageProps) {
   const { q } = await searchParams;
   if (!q) notFound();
 
@@ -20,7 +20,7 @@ async function MovieSearchPage({ searchParams }: PageProps) {
 export default function Page({ searchParams }: PageProps) {
   return (
     <Suspense fallback={<></>}>
-      <MovieSearchPage searchParams={searchParams} />
+      <SearchPage searchParams={searchParams} />
     </Suspense>
   );
 }
