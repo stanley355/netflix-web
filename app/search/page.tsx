@@ -11,7 +11,8 @@ async function SearchPage({ searchParams }: PageProps) {
   if (!q) notFound();
 
   return (
-    <div className="flex flex-col container mx-auto mt-20 p-4">
+    <div className="flex flex-col container mx-auto mt-20 p-4 gap-4">
+      <h1>Search Results for &quot;{q}&quot;</h1>
       <SearchForm defaultQuery={q} isDialog={false} />
     </div>
   );

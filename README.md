@@ -41,6 +41,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 [x] Legend of Zelda Error
 [] Add discord and telegram bot
 [] Add how to subtitle
+[] Add error and loading page esp for Series
 [x] Logo tubrukan sama player (hp)
 [x] Subtitle iframe gabisa di close (hp)
 [x] Limit halaman maks 500

@@ -158,8 +158,8 @@ export type Multi = {
   vote_average: number | null;
   vote_count: number | null;
   media_type: "movie" | "tv" | "person";
-  known_for_department: string | null
-  known_for: Record<string, string>[]
+  known_for_department: string | null;
+  known_for: Record<string, string>[];
 };
 
 export type TvSeries = {

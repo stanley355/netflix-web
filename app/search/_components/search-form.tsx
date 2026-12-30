@@ -1,16 +1,17 @@
 "use client";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import { tmdbApi } from "@/lib/api";
 import { env } from "@/lib/env";
-import { tmdbHooks } from "@/lib/hooks";
 import { Tmdb } from "@/lib/types";
 import { parseReleaseYear } from "@/lib/util/parse-release-year";
-import { useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import { cn } from "cn";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { TbStar } from "react-icons/tb";
 
 const PersonResult = ({
@@ -103,11 +104,17 @@ const SearchResult = ({
   isLoading,
   data,
   onLinkClick,
+  hasNextPage,
+  fetchNextPage,
+  isFetchingNextPage
 }: {
   isDialog: boolean;
   isLoading: boolean;
-  data: Tmdb.Pagination<Tmdb.Multi> | null | undefined;
+  data: Tmdb.Multi[] | null | undefined;
   onLinkClick?: () => void;
+  hasNextPage: boolean,
+  fetchNextPage: () => void;
+isFetchingNextPage: boolean,
 }) => {
   if (isLoading) {
     return (
@@ -120,7 +127,7 @@ const SearchResult = ({
     );
   }
 
-  if (!data || !data.results || data.results.length === 0) {
+  if (!data || data.length === 0) {
     return <>No movie found</>;
   }
 
@@ -131,13 +138,29 @@ const SearchResult = ({
         isDialog && "max-h-96 overflow-y-scroll",
       )}
     >
-      {data.results.map((multi) => {
-        if (multi.media_type === "person") return <PersonResult key={multi.id} multi={multi} onLinkClick={onLinkClick} />
-        return <MovieOrTvResult multi={multi} key={multi.id} onLinkClick={onLinkClick} />
+      {data.map((multi, index) => {
+        return (
+          <React.Fragment key={`${index}_${multi.id}`}>
+            {multi.media_type === "person" ?
+              <PersonResult key={multi.id} multi={multi} onLinkClick={onLinkClick} />:
+              <MovieOrTvResult multi={multi} key={multi.id} onLinkClick={onLinkClick} />
+            }
+          </React.Fragment>
+        )
       })}
+      {isFetchingNextPage &&
+        <div className="flex flex-col gap-4">
+          <Skeleton className="w-full h-16 animate-pulse rounded" />
+          <Skeleton className="w-full h-16 animate-pulse rounded" />
+          <Skeleton className="w-full h-16 animate-pulse rounded" />
+          <Skeleton className="w-full h-16 animate-pulse rounded" />
+        </div>
+      }
+      {hasNextPage && <Button type="button" onClick={fetchNextPage} className={cn(isDialog ? "w-full" : "w-fit mx-auto")}>See More</Button>}
     </div>
   );
 };
+
 
 export const SearchForm = ({
   defaultQuery,
@@ -151,9 +174,24 @@ export const SearchForm = ({
   const router = useRouter();
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [keyword, setKeyword] = useState(defaultQuery ?? "");
-  const { data, isLoading } = useQuery(
-    tmdbHooks.searchMultiOptions({ query: keyword }),
-  );
+  const {
+    isLoading,
+    data,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage
+  } = useInfiniteQuery({
+    queryKey: ['tmdb-search-multi-infinite', keyword],
+    queryFn: ({ pageParam }) => tmdbApi.searchMulti({ query: keyword, page: pageParam }),
+    initialPageParam: 1,
+    getNextPageParam: (lastPage) => {
+      if (lastPage?.data) {
+        const lastPageNumber = lastPage?.data?.page;
+        return lastPageNumber < 500 ? lastPageNumber + 1 : 500;
+      }
+      return 1;
+    },
+  });
 
   const handleInputChange = (value: string) => {
     if (timeoutRef.current) {
@@ -165,6 +203,7 @@ export const SearchForm = ({
     }, 500);
   };
 
+  const flattenData = data?.pages?.flatMap(p => p?.data?.results ?? []) ?? null;
   return (
     <form
       className="flex flex-col gap-4"
@@ -184,9 +223,12 @@ export const SearchForm = ({
       {keyword && (
         <SearchResult
           isLoading={isLoading}
-          data={data?.data}
+          data={flattenData}
           isDialog={isDialog}
           onLinkClick={closeDialog}
+          hasNextPage={hasNextPage}
+          fetchNextPage={fetchNextPage}
+          isFetchingNextPage={isFetchingNextPage}
         />
       )}
     </form>
