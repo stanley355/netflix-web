@@ -42,6 +42,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 [] Add discord and telegram bot
 [] Add how to subtitle
 [] Add error and loading page esp for Series
+[] Series Episode sitemap
 [x] Logo tubrukan sama player (hp)
 [x] Subtitle iframe gabisa di close (hp)
 [x] Limit halaman maks 500

@@ -1,4 +1,3 @@
-
 import { tmdbApi } from "@/lib/api";
 import { env } from "@/lib/env";
 import type { MetadataRoute } from "next";
