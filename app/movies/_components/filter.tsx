@@ -46,7 +46,7 @@ export const FilterForm = ({
   });
 
   function onSubmit(data: z.infer<typeof formSchema>) {
-    const filter: TmdbQuery.DiscoverQuery= {
+    const filter: TmdbQuery.DiscoverQuery = {
       with_genres: data.genre,
       primary_release_year: +data.year,
       with_origin_country: data.country,
