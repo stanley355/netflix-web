@@ -28,7 +28,7 @@ async function MoviesPage({ searchParams }: PageProps) {
 
 export default async function Page({ searchParams }: PageProps) {
   return (
-    <Suspense >
+    <Suspense>
       <MoviesPage searchParams={searchParams} />
     </Suspense>
   );

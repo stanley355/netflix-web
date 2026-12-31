@@ -43,7 +43,10 @@ export const NavbarDialog = () => {
               key={link.label}
               title={link.label}
               target={link.isBlank ? "_blank" : "_self"}
-              className={cn(buttonVariants({variant: "link", size: "lg"}), "mr-auto")}
+              className={cn(
+                buttonVariants({ variant: "link", size: "lg" }),
+                "mr-auto",
+              )}
               onClick={() => closeRef.current?.click()}
             >
               {link.icon}

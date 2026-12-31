@@ -13,7 +13,11 @@ export const TvSeriesCard = ({
   index: number;
 }) => {
   return (
-    <Link href={`/series/${series.id}`} className="flex flex-col gap-2" title={series.original_name}>
+    <Link
+      href={`/series/${series.id}`}
+      className="flex flex-col gap-2"
+      title={series.original_name}
+    >
       <div
         className="rounded p-2"
         style={{

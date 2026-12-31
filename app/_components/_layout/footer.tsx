@@ -37,7 +37,7 @@ export const Footer = () => {
             title="Pilm Telegram"
             className={cn(
               buttonVariants({ variant: "secondary", size: "icon-lg" }),
-              "rounded"
+              "rounded",
             )}
           >
             <TbBrandTelegram />
@@ -48,7 +48,7 @@ export const Footer = () => {
             className={cn(
               buttonVariants({ variant: "secondary", size: "icon-lg" }),
 
-              "rounded"
+              "rounded",
             )}
           >
             <TbBrandDiscord />

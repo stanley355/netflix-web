@@ -50,7 +50,7 @@ async function CreditPage({ params }: PageProps) {
 
 export default function Page({ params }: PageProps) {
   return (
-    <Suspense >
+    <Suspense>
       <CreditPage params={params} />
     </Suspense>
   );
