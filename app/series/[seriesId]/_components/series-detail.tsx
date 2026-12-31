@@ -9,7 +9,6 @@ import { Seasons } from "../../_shared/seasons";
 export const SeriesDetail = ({ seriesId }: { seriesId: string }) => {
   const { data, isLoading } = useQuery(tvSeriesDetailOptions(seriesId));
 
-  console.log(data);
   if (isLoading) {
     return <Skeleton className="w-full h-96 animate-pulse" />;
   }
