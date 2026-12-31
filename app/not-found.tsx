@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { TbBrandDiscord, TbBrandTelegram, TbHome } from "react-icons/tb";
 
-
 export default function NotFound() {
   return (
     <main className="container mx-auto p-4 mt-20 flex flex-col gap-4 h-screen ">

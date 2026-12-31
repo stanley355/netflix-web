@@ -40,10 +40,9 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 [x] Homepage Trending add Trending Series
 [x] Legend of Zelda Error
 [x] Add discord and telegram bot
-[] Add how to subtitle
+[x] Add how to subtitle
 [x] Add error and loading page esp for Series
 [x] Series Episode sitemap
-[] Redirect to series sometime only show its cast
 [x] Logo tubrukan sama player (hp)
 [x] Subtitle iframe gabisa di close (hp)
 [x] Limit halaman maks 500

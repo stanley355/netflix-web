@@ -51,7 +51,6 @@ async function SeriesDetailPage({ params }: PageProps) {
     <div className="flex flex-col mt-16">
       <SeriesDetail seriesId={seriesId} />
       <Credits seriesId={seriesId} />
-      {/*<Recommendations movieId={movieId} />*/}
     </div>
   );
 }
