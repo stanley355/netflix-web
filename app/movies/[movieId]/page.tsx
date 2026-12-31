@@ -57,7 +57,7 @@ async function MovieDetailPage({ params }: PageProps) {
 
 export default function Page({ params }: PageProps) {
   return (
-    <Suspense fallback={<></>}>
+    <Suspense >
       <MovieDetailPage params={params} />
     </Suspense>
   );

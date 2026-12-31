@@ -19,7 +19,7 @@ export const SearchDialog = () => {
     <Dialog>
       <DialogTrigger
         className={cn(
-          buttonVariants({ size: "icon", variant: "outline" }),
+          buttonVariants({ size: "icon", variant: "ghost" }),
           "rounded-full",
         )}
       >

@@ -9,6 +9,7 @@ import { SeriesList } from "./series-list";
 export const Series = ({ filter }: { filter: TmdbQuery.DiscoverQuery }) => {
   const { data, isLoading } = useQuery(tmdbHooks.discoverSeriesOptions(filter));
 
+
   return (
     <section className="p-4 flex flex-col gap-8" id="movies">
       <div className="flex items-center justify-between">

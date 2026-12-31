@@ -5,7 +5,45 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SearchDialog } from "./search/dialog";
-import { TbDeviceTv, TbMovie } from "react-icons/tb";
+import {
+  TbBrandDiscord,
+  TbBrandTelegram,
+  TbDeviceTv,
+  TbHome,
+  TbMovie,
+} from "react-icons/tb";
+import { DISCORD_LINK, TELEGRAM_LINK } from "@/lib/constants/contacts";
+import { NavbarDialog } from "./navbar-dialog";
+
+export const NAVBAR_LINKS = [
+  {
+    icon: <TbHome />,
+    label: "Home",
+    href: "/",
+  },
+  {
+    icon: <TbMovie />,
+    label: "Movie",
+    href: "/movies",
+  },
+  {
+    icon: <TbDeviceTv />,
+    label: "Series",
+    href: "/series",
+  },
+  {
+    icon: <TbBrandTelegram />,
+    label: "Telegram",
+    href: TELEGRAM_LINK,
+    isBlank: true,
+  },
+  {
+    icon: <TbBrandDiscord />,
+    label: "Discord",
+    href: DISCORD_LINK,
+    isBlank: true,
+  },
+];
 
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -45,29 +83,25 @@ export const Navbar = () => {
           />
         </Link>
 
-        <div className="flex items-center gap-4">
-          <Link
-            href="/movies"
-            className={cn(
-              buttonVariants({ variant: "link", size: "lg" }),
-              "rounded",
-            )}
-          >
-            <TbMovie />
-            Movies
-          </Link>
-          <Link
-            href="/series"
-            className={cn(
-              buttonVariants({ variant: "link", size: "lg" }),
-              "rounded",
-            )}
-          >
-            <TbDeviceTv />
-            Series
-          </Link>
+        <div className="hidden lg:flex items-center">
+          {NAVBAR_LINKS.map((link) => (
+            <Link
+              href={link.href}
 
+              key={link.label}
+              title={link.label}
+              target={link.isBlank ? "_blank" : "_self"}
+              className={cn(buttonVariants({ variant: "link", size: "lg" }))}
+            >
+              {link.icon}
+              {link.label}
+            </Link>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-4">
           <SearchDialog />
+          <NavbarDialog />
         </div>
       </div>
     </nav>

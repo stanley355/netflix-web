@@ -20,7 +20,7 @@ async function SearchPage({ searchParams }: PageProps) {
 
 export default function Page({ searchParams }: PageProps) {
   return (
-    <Suspense fallback={<></>}>
+    <Suspense >
       <SearchPage searchParams={searchParams} />
     </Suspense>
   );

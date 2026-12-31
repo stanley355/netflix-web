@@ -63,7 +63,7 @@ async function EpisodeDetailPage({ params }: PageProps) {
 
 export default function Page({ params }: PageProps) {
   return (
-    <Suspense fallback={<></>}>
+    <Suspense >
       <EpisodeDetailPage params={params} />
     </Suspense>
   );

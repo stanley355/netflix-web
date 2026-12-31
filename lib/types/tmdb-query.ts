@@ -13,6 +13,12 @@ export enum DiscoverSortBy {
   VoteAverageDesc = "vote_average.desc",
   VoteCountAsc = "vote_count.asc",
   VoteCountDesc = "vote_count.desc",
+  FirstAirDateAsc = "first_air_date.asc",
+  FirstAirDateDesc = "first_air_date.desc",
+  NameAsc = "name.asc",
+  NameDesc = "name.desc",
+  OriginalNameAsc = "original_name.asc",
+  OriginalNameDesc = "original_name.desc",
 }
 
 export type DiscoverQuery = {

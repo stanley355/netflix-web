@@ -76,7 +76,6 @@ export const findTrending = async (
         "Content-Type": "application/json",
       },
     });
-    console.log(res);
     return await res.json();
   } catch (err) {
     console.error(err);
