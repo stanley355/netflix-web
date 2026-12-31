@@ -13,7 +13,11 @@ export const MovieCard = ({
   index: number;
 }) => {
   return (
-    <Link href={`/movies/${movie.id}`} className="flex flex-col gap-2">
+    <Link
+      href={`/movies/${movie.id}`}
+      className="flex flex-col gap-2"
+      title={movie.original_title}
+    >
       <div
         className="rounded p-2"
         style={{

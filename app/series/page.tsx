@@ -29,7 +29,7 @@ async function SeriesPage({ searchParams }: PageProps) {
 
 export default async function Page({ searchParams }: PageProps) {
   return (
-    <Suspense fallback={<></>}>
+    <Suspense>
       <SeriesPage searchParams={searchParams} />
     </Suspense>
   );

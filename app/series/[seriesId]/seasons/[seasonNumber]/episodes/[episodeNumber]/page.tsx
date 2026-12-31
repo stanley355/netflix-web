@@ -49,7 +49,7 @@ async function EpisodeDetailPage({ params }: PageProps) {
   if (!seriesId || isNaN(+episodeNumber) || isNaN(+seasonNumber)) notFound();
 
   return (
-    <div className="flex flex-col mt-16">
+    <div className="flex flex-col mt-16 gap-8">
       <Player
         seriesId={seriesId}
         episodeNumber={+episodeNumber}
@@ -63,7 +63,7 @@ async function EpisodeDetailPage({ params }: PageProps) {
 
 export default function Page({ params }: PageProps) {
   return (
-    <Suspense fallback={<></>}>
+    <Suspense>
       <EpisodeDetailPage params={params} />
     </Suspense>
   );
